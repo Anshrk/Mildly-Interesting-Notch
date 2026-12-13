@@ -118,10 +118,11 @@ Requires macOS 14 Sonoma or later. Per-app volume in the Volume tab needs macOS 
 
 ```bash
 brew tap Anshrk/tap
+brew trust Anshrk/tap
 brew install --cask mildly-interesting-notch
 ```
 
-Homebrew also removes the macOS download warning for you (see the note under Option 2). To update or remove it:
+Recent Homebrew versions refuse to load casks from a third-party tap until you trust it, which is what `brew trust` does. Skip that line if your Homebrew doesn't have it. Homebrew also removes the macOS download warning for you (see the note under Option 2). To update or remove it:
 
 ```bash
 brew upgrade --cask mildly-interesting-notch
