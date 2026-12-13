@@ -30,6 +30,8 @@ public enum NotchViews {
     case clipboard
     case camera
     case notes
+    case tasks
+    case mixer
 }
 
 enum SettingsEnum {

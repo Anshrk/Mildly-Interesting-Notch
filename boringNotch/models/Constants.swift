@@ -69,6 +69,21 @@ enum OptionKeyAction: String, CaseIterable, Identifiable, Defaults.Serializable 
 }
 
 extension Defaults.Keys {
+    // MARK: Camera
+    static let cameraMirrored = Key<Bool>("cameraMirrored", default: true)
+    static let cameraDeviceID = Key<String?>("cameraDeviceID", default: nil)
+
+    // MARK: Volume mixer
+    static let mixerEnabled = Key<Bool>("mixerEnabled", default: true)
+    /// Per-app volume (0...1) by bundle identifier. Apps at 100% are not stored.
+    static let mixerAppGains = Key<[String: Double]>("mixerAppGains", default: [:])
+
+    // MARK: Task manager
+    static let taskManagerEnabled = Key<Bool>("taskManagerEnabled", default: true)
+    static let taskManagerInterval = Key<Double>("taskManagerInterval", default: 2)
+    static let taskManagerShowAll = Key<Bool>("taskManagerShowAll", default: false)
+    static let taskManagerSortByMemory = Key<Bool>("taskManagerSortByMemory", default: false)
+
     // MARK: Window management
     static let windowManagementEnabled = Key<Bool>("windowManagementEnabled", default: false)
     static let windowGap = Key<Double>("windowGap", default: 0)

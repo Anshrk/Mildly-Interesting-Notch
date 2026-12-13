@@ -20,6 +20,14 @@ Fully offline and private: no network entitlement, no accounts, no analytics, no
 - [x] Swipe gestures, customizable shortcuts, per-display sizing
 - [x] Offline build: no update checks, no network entitlements
 
+### Task manager and camera (new in this branch)
+- [ ] Tasks tab in the notch: running apps with CPU and memory, sort by either, Apps or All processes (built)
+- [ ] Apps view adds an app's helper processes into the app's total (built)
+- [ ] Quit (graceful) and Force Quit (confirms first) (built)
+- [ ] Polls only while the Tasks tab is open; refresh interval setting (built)
+- [ ] Camera tab: flip (mirror on/off, remembered), take photo, switch camera when more than one is connected (built)
+- [ ] Photos are saved to `Pictures/Mildly Interesting Notch` and copied to the clipboard, saved as shown (built)
+
 ### 1. Floating notes
 - [x] Always-on-top panel, ⌥⌘N to toggle, Esc to hide, works across Spaces and full-screen apps
 - [x] One Markdown file per note, autosaved, in `Application Support/boringNotch/Notes/`
@@ -80,14 +88,23 @@ Hotkeys only, no icon. Settings → Windows. Off by default.
 - [ ] Finalizes the file if the app quits mid-recording
 
 ### 6. Volume mixer
-- [ ] Spike: prove Core Audio process taps work on this macOS before any UI
-- [ ] Per-app volume and mute, remembered by bundle id
-- [ ] Output device switching
+Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
+- [x] Spike on macOS 26.7: Core Audio lists every audio process with its pid and bundle id, and creating a process tap, an aggregate device and an IO proc all succeed
+- [x] Per-app volume and mute with Core Audio process taps, done in the XPC helper (needs the System Audio Recording permission, which macOS asks for the first time you move a slider)
+- [x] An app's helper processes (for example browser helpers) are added to the app's tap
+- [ ] Safety: 100% removes the tap; a tap that only hears silence from a playing app is removed so the app is never left muted; taps end when the helper does (built)
+- [ ] Volumes are remembered by bundle id and re-applied when the app plays again (built)
+- [ ] System volume slider and output device switching (built)
+- [ ] Taps follow the output device when it changes, for example headphones (built)
+- [x] Safari and other WebKit apps: their shared WebKit audio process is attributed to the right app with macOS's "responsible process" lookup, a private function found by name at runtime (falls back to matching by bundle id if it ever disappears)
+- Known limits: copy-protected audio may not be tapped; a little added latency
 
 ### 7. Stretch
+- [ ] Idea, undecided: rework notes as a SideNotes-style panel docked to a screen edge (open by hotkey or edge, optional folders, colors and quick capture). Not started; open questions are whether it replaces the floating window, which edge, and how it opens
 - [ ] Opt-in auto-tiling (master and stack per display, `AXObserver`, clear off switch)
 
 ### Housekeeping
+- [ ] Publish the `v0.1.0` GitHub release and create the `homebrew-tap` repository (the Install section above works once both exist; `scripts/release.sh` produces the zip and the cask file)
 - [x] Own bundle id (`mildlyinteresting.notch`)
 - [x] README is the single place for the feature list and progress
 - [x] User-visible name is "Mildly Interesting Notch" (app, windows, menus, permission text, About links)
@@ -96,6 +113,46 @@ Hotkeys only, no icon. Settings → Windows. Off by default.
 - [ ] Align the Xcode version note below with what actually builds
 
 ---
+
+## Install
+
+Requires macOS 14 Sonoma or later. Per-app volume in the Volume tab needs macOS 14.2 or later.
+
+### Option 1: Homebrew
+
+```bash
+brew tap Anshrk/tap
+brew install --cask mildly-interesting-notch
+```
+
+Homebrew also removes the macOS download warning for you (see the note under Option 2). To update or remove it:
+
+```bash
+brew upgrade --cask mildly-interesting-notch
+brew uninstall --cask mildly-interesting-notch          # keeps your notes and settings
+brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, history and settings
+```
+
+### Option 2: Download from GitHub Releases
+
+1. Open the [Releases page](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and download `MildlyInterestingNotch-<version>.zip` from the latest release.
+2. Unzip it and drag **Mildly Interesting Notch** into your **Applications** folder.
+3. Open it. macOS will refuse the first time, because the app is signed with a free developer certificate and is not notarized by Apple. Allow it once:
+   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Mildly Interesting Notch was blocked", then confirm.
+   - Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"`, then open it normally.
+
+### First launch
+
+The app lives in the notch and the menu bar. It asks for permissions only when you first use a feature that needs one:
+
+| Permission | Needed for |
+| --- | --- |
+| Accessibility | Window management shortcuts, replacing the system volume/brightness HUD, pasting from clipboard history |
+| System Audio Recording | Per-app volume in the Volume tab |
+| Camera | The camera tab |
+| Calendars and Reminders | The calendar view |
+
+If a feature does nothing, check **System Settings → Privacy & Security** for the permission above. Window management and the HUD replacement also have their own switches in the app's Settings.
 
 ## Build from source
 

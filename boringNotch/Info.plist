@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Mildly Interesting Notch uses this to change the volume of individual apps. Audio is processed on your Mac and is never recorded or sent anywhere.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>This app uses the calendar to display your calendar events</string>
 	<key>NSRemindersFullAccessUsageDescription</key>

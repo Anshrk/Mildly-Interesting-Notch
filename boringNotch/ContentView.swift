@@ -360,6 +360,12 @@ struct ContentView: View {
                     case .notes:
                         NotesNotchView()
                             .transition(tabSlide)
+                    case .tasks:
+                        TasksView()
+                            .transition(tabSlide)
+                    case .mixer:
+                        MixerView()
+                            .transition(tabSlide)
                     }
                 }
                 .background(TabSwipeMonitor())

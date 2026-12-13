@@ -1315,6 +1315,15 @@
         }
       }
     },
+    "1 second" : {
+
+    },
+    "2 seconds" : {
+
+    },
+    "5 seconds" : {
+
+    },
     "A scratchpad that floats above other windows. Press the shortcut again, or Esc, to hide it. Notes are saved as Markdown files in Application Support/boringNotch/Notes." : {
 
     },
@@ -2236,6 +2245,9 @@
         }
       }
     },
+    "All processes" : {
+
+    },
     "All-day" : {
       "localizations" : {
         "ar" : {
@@ -2835,6 +2847,12 @@
           }
         }
       }
+    },
+    "Apps (helper processes added in)" : {
+
+    },
+    "Apps that are playing sound show up here." : {
+
     },
     "Auto-scroll to next event" : {
       "localizations" : {
@@ -6263,6 +6281,9 @@
         }
       }
     },
+    "CPU" : {
+
+    },
     "Currently selected: %@" : {
       "localizations" : {
         "ar" : {
@@ -7166,6 +7187,9 @@
       }
     },
     "Default file extension" : {
+
+    },
+    "Defaults" : {
 
     },
     "Defaults match Rectangle, so turn one of them off if it is running. If a shortcut does nothing, another app (Raycast, for example) probably already uses it." : {
@@ -9698,6 +9722,9 @@
     "Font size: %lld" : {
 
     },
+    "Force Quit" : {
+
+    },
     "Full screen behavior" : {
       "localizations" : {
         "ar" : {
@@ -12112,6 +12139,9 @@
         }
       }
     },
+    "Lists running apps with CPU and memory, with Quit and Force Quit. It only reads processes while the Tasks tab is open. It reads other processes through the background helper, and Force Quit only works on your own processes." : {
+
+    },
     "Lottie JSON URL" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -13717,6 +13747,9 @@
         }
       }
     },
+    "Memory" : {
+
+    },
     "Mic %@" : {
       "localizations" : {
         "ar" : {
@@ -14222,6 +14255,9 @@
           }
         }
       }
+    },
+    "Mute" : {
+
     },
     "muted" : {
       "localizations" : {
@@ -16257,6 +16293,9 @@
         }
       }
     },
+    "Output device" : {
+
+    },
     "Pick a Color" : {
       "localizations" : {
         "ar" : {
@@ -17062,6 +17101,12 @@
           }
         }
       }
+    },
+    "Reading processes…" : {
+
+    },
+    "Refresh every" : {
+
     },
     "Release name" : {
       "localizations" : {
@@ -17872,6 +17917,9 @@
         }
       }
     },
+    "Reset All App Volumes to 100%" : {
+
+    },
     "Reset to Defaults" : {
       "localizations" : {
         "ar" : {
@@ -18586,6 +18634,9 @@
         }
       }
     },
+    "Set the volume of individual apps, change the output device and adjust the system volume. Per-app volume uses macOS's audio tap feature. The first time you change an app, macOS asks for System Audio Recording permission. Audio is processed on your Mac and is never recorded or sent anywhere. Volumes stay in effect until you quit the app, and they are restored when an app plays sound again." : {
+
+    },
     "Settings" : {
       "localizations" : {
         "ar" : {
@@ -18892,7 +18943,16 @@
     "Shortcuts do nothing while one of these apps is in front." : {
 
     },
+    "Show" : {
+
+    },
     "Show a Notes tab in the notch" : {
+
+    },
+    "Show a Tasks tab in the notch" : {
+
+    },
+    "Show a Volume tab in the notch" : {
 
     },
     "Show battery indicator" : {
@@ -20808,6 +20868,9 @@
         }
       }
     },
+    "Sort by" : {
+
+    },
     "Speed" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -21414,6 +21477,12 @@
         }
       }
     },
+    "Take photo" : {
+
+    },
+    "Tasks" : {
+
+    },
     "Time to Full Charge: %lld min" : {
       "localizations" : {
         "ar" : {
@@ -21920,6 +21989,9 @@
         }
       }
     },
+    "Unavailable. Allow System Audio Recording in Privacy settings." : {
+
+    },
     "Uninstall" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -22120,6 +22192,9 @@
           }
         }
       }
+    },
+    "Unmute" : {
+
     },
     "unmuted" : {
       "localizations" : {
@@ -23028,6 +23103,9 @@
           }
         }
       }
+    },
+    "Volume" : {
+
     },
     "Welcome" : {
       "localizations" : {

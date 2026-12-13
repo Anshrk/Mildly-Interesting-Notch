@@ -26,6 +26,12 @@ var tabs: [TabModel] {
     if Defaults[.floatingNotesEnabled] && Defaults[.floatingNotesShowTab] {
         result.append(TabModel(label: "Notes", icon: "note.text", view: .notes))
     }
+    if Defaults[.taskManagerEnabled] {
+        result.append(TabModel(label: "Tasks", icon: "cpu.fill", view: .tasks))
+    }
+    if Defaults[.mixerEnabled] {
+        result.append(TabModel(label: "Volume", icon: "speaker.wave.2.fill", view: .mixer))
+    }
     return result
 }
 
@@ -33,13 +39,15 @@ struct TabSelectionView: View {
     @ObservedObject var coordinator = BoringViewCoordinator.shared
     @Default(.floatingNotesEnabled) private var notesEnabled
     @Default(.floatingNotesShowTab) private var notesTab
+    @Default(.taskManagerEnabled) private var tasksTab
+    @Default(.mixerEnabled) private var mixerTab
     @Namespace var animation
     /// Reads the tab list in `body` so toggling the setting re-renders the row.
-    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; return tabs }
+    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; _ = tasksTab; _ = mixerTab; return tabs }
     var body: some View {
         HStack(spacing: 0) {
             ForEach(currentTabs) { tab in
-                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, horizontalPadding: currentTabs.count > 4 ? 11 : 15) {
+                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, horizontalPadding: currentTabs.count > 6 ? 6 : (currentTabs.count > 5 ? 8 : (currentTabs.count > 4 ? 11 : 15))) {
                         coordinator.selectTab(tab.view)
                     }
                     .frame(height: 26)

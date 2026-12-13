@@ -21,7 +21,7 @@ struct CameraPreviewView: View {
             ZStack {
                 if let previewLayer = webcamManager.previewLayer {
                     CameraPreviewLayerView(previewLayer: previewLayer)
-                        .scaleEffect(x: -1, y: 1)
+                        .scaleEffect(x: webcamManager.isMirrored ? -1 : 1, y: 1)
                         .clipShape(RoundedRectangle(cornerRadius: Defaults[.mirrorShape] == .rectangle ? !Defaults[.cornerRadiusScaling] ? MusicPlayerImageSizes.cornerRadiusInset.closed : MusicPlayerImageSizes.cornerRadiusInset.opened : 100))
                         .frame(width: geometry.size.width, height: geometry.size.width)
                         .opacity(webcamManager.isSessionRunning ? 1 : 0)
@@ -117,6 +117,8 @@ struct CameraPreviewLayerView: NSViewRepresentable {
 struct CameraTabView: View {
     @ObservedObject var webcamManager = WebcamManager.shared
 
+    @State private var flashOpacity: Double = 0
+
     private let size = CGSize(width: 200, height: 140)
 
     var body: some View {
@@ -126,11 +128,21 @@ struct CameraTabView: View {
 
             if let previewLayer = webcamManager.previewLayer {
                 CameraPreviewLayerView(previewLayer: previewLayer)
-                    .scaleEffect(x: -1, y: 1) // mirror, like a real mirror
+                    .scaleEffect(x: webcamManager.isMirrored ? -1 : 1, y: 1) // mirrored, like a real mirror
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                     .opacity(webcamManager.isSessionRunning ? 1 : 0)
                     .animation(.easeOut(duration: 0.25), value: webcamManager.isSessionRunning)
             }
+
+            if webcamManager.isSessionRunning {
+                controls
+            }
+
+            // Brief white flash when a photo is taken.
+            RoundedRectangle(cornerRadius: 14)
+                .fill(Color.white)
+                .opacity(flashOpacity)
+                .allowsHitTesting(false)
 
             if !webcamManager.isSessionRunning {
                 VStack(spacing: 6) {
@@ -157,6 +169,62 @@ struct CameraTabView: View {
         .onDisappear { webcamManager.stopSession() }
         .onChange(of: webcamManager.authorizationStatus) { _, _ in start() }
         .onChange(of: webcamManager.cameraAvailable) { _, _ in start() }
+        .onChange(of: webcamManager.shutterCount) { _, _ in
+            flashOpacity = 0.85
+            withAnimation(.easeOut(duration: 0.35)) { flashOpacity = 0 }
+        }
+    }
+
+    /// Flip, shutter and (with more than one camera) switch buttons, over the bottom of the preview.
+    private var controls: some View {
+        VStack {
+            if let status = webcamManager.photoStatus {
+                Text(status)
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Color.black.opacity(0.6)))
+                    .transition(.opacity)
+                    .padding(.top, 6)
+            }
+            Spacer()
+            HStack(spacing: 14) {
+                cameraButton(
+                    "arrow.left.and.right.righttriangle.left.righttriangle.right",
+                    help: webcamManager.isMirrored ? "Show true (un-mirrored) view" : "Show mirrored view"
+                ) { webcamManager.isMirrored.toggle() }
+
+                Button { webcamManager.takePhoto() } label: {
+                    ZStack {
+                        Circle().strokeBorder(Color.white, lineWidth: 2).frame(width: 30, height: 30)
+                        Circle().fill(Color.white).frame(width: 22, height: 22)
+                    }
+                }
+                .buttonStyle(.plain)
+                .help("Take photo")
+
+                if webcamManager.cameraCount > 1 {
+                    cameraButton("camera.rotate", help: "Switch camera") { webcamManager.switchCamera() }
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .background(Capsule().fill(Color.black.opacity(0.45)))
+            .padding(.bottom, 8)
+        }
+        .animation(.easeOut(duration: 0.2), value: webcamManager.photoStatus)
+    }
+
+    private func cameraButton(_ symbol: String, help: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(.white)
+                .frame(width: 24, height: 24)
+        }
+        .buttonStyle(.plain)
+        .help(help)
     }
 
     private func start() {
