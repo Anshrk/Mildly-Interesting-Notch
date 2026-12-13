@@ -43,9 +43,20 @@ brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, hi
 
 1. Open the [Releases page](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and download `MildlyInterestingNotch-<version>.zip` from the latest release.
 2. Unzip it and drag **Mildly Interesting Notch** into your **Applications** folder.
-3. Open it. macOS will refuse the first time, because the app is signed with a free developer certificate and is not notarized by Apple. Allow it once:
-   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Mildly Interesting Notch was blocked", then confirm.
-   - Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"`, then open it normally.
+3. Move the app to Applications, then bypass the first-launch warning (see below) and open it.
+
+> [!IMPORTANT]
+> The app is signed with a free developer certificate and is **not notarized by Apple**, so macOS will warn that it can't be verified the first time you open it. This is expected. You only need to bypass it once, and Homebrew does it for you.
+>
+> **Recommended: Terminal (works every time).** After moving the app to Applications, run:
+>
+> ```bash
+> xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"
+> ```
+>
+> Then open the app normally.
+>
+> **Alternative: System Settings.** Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to "Mildly Interesting Notch was blocked", and confirm. This can fail for non-admin users, which is why Terminal is recommended.
 
 ### First launch
 
