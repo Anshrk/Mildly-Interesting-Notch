@@ -53,3 +53,7 @@ build/
 *.xcarchive
 *.dSYM
 
+
+# Release output
+/build/
+/dist/

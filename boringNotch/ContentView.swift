@@ -357,6 +357,9 @@ struct ContentView: View {
                     case .camera:
                         CameraTabView()
                             .transition(tabSlide)
+                    case .notes:
+                        NotesNotchView()
+                            .transition(tabSlide)
                     }
                 }
                 .background(TabSwipeMonitor())

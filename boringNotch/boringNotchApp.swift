@@ -30,7 +30,7 @@ struct DynamicNotchApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("boring.notch", systemImage: "sparkle", isInserted: $showMenuBarIcon) {
+        MenuBarExtra("Mildly Interesting Notch", systemImage: "sparkle", isInserted: $showMenuBarIcon) {
             Button("Settings") {
                 DispatchQueue.main.async {
                     SettingsWindowController.shared.showWindow()
@@ -38,7 +38,7 @@ struct DynamicNotchApp: App {
             }
             .keyboardShortcut(KeyEquivalent(","), modifiers: .command)
             Divider()
-            Button("Restart Boring Notch") {
+            Button("Restart Mildly Interesting Notch") {
                 ApplicationRelauncher.restart()
             }
             Button("Quit", role: .destructive) {
@@ -73,6 +73,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        FloatingNotesManager.shared.flushPendingSaves()
         NotificationCenter.default.removeObserver(self)
         if let observer = screenLockedObserver {
             DistributedNotificationCenter.default().removeObserver(observer)
@@ -411,6 +412,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         ClipboardManager.shared.start()
+
+        WindowManager.shared.start()
+
+        KeyboardShortcuts.onKeyDown(for: .toggleFloatingNotes) {
+            FloatingNotesManager.shared.toggle()
+        }
 
         // Opens the notch straight to clipboard history (or closes it if already showing).
         KeyboardShortcuts.onKeyDown(for: .clipboardHistoryPanel) { [weak self] in

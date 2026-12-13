@@ -5,7 +5,7 @@ import AsyncXPCConnection
 final class XPCHelperClient: NSObject {
     nonisolated static let shared = XPCHelperClient()
     
-    private let serviceName = "theboringteam.boringnotch.BoringNotchXPCHelper"
+    private let serviceName = "mildlyinteresting.notch.BoringNotchXPCHelper"
     
     private var remoteService: RemoteXPCService<BoringNotchXPCHelperProtocol>?
     private var connection: NSXPCConnection?
@@ -209,6 +209,57 @@ final class XPCHelperClient: NSObject {
             }
         } catch {
             return false
+        }
+    }
+
+    // MARK: - Window management
+
+    struct FocusedWindowInfo {
+        /// Accessibility coordinates: origin top-left of the primary display, y down.
+        let frame: CGRect
+        let pid: Int32
+        let windowHash: Int
+    }
+
+    /// The frontmost app's focused window, or nil without Accessibility, a window, or in full screen.
+    nonisolated func focusedWindowInfo(pid: Int32) async -> FocusedWindowInfo? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            let values: [NSNumber]? = try await service.withContinuation { service, continuation in
+                service.focusedWindowInfo(pid: pid) { values in
+                    continuation.resume(returning: values)
+                }
+            }
+            guard let v = values, v.count == 6 else { return nil }
+            return FocusedWindowInfo(
+                frame: CGRect(x: v[0].doubleValue, y: v[1].doubleValue, width: v[2].doubleValue, height: v[3].doubleValue),
+                pid: v[4].int32Value,
+                windowHash: v[5].intValue
+            )
+        } catch {
+            return nil
+        }
+    }
+
+    /// Moves and resizes the focused window. Returns the frame it actually ended up with.
+    nonisolated func setFocusedWindowFrame(pid: Int32, _ rect: CGRect) async -> CGRect? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            let values: [NSNumber]? = try await service.withContinuation { service, continuation in
+                service.setFocusedWindowFrame(
+                    pid: pid, x: rect.origin.x, y: rect.origin.y, width: rect.size.width, height: rect.size.height
+                ) { values in
+                    continuation.resume(returning: values)
+                }
+            }
+            guard let v = values, v.count == 4 else { return nil }
+            return CGRect(x: v[0].doubleValue, y: v[1].doubleValue, width: v[2].doubleValue, height: v[3].doubleValue)
+        } catch {
+            return nil
         }
     }
 

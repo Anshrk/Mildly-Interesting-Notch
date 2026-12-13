@@ -69,6 +69,22 @@ enum OptionKeyAction: String, CaseIterable, Identifiable, Defaults.Serializable 
 }
 
 extension Defaults.Keys {
+    // MARK: Window management
+    static let windowManagementEnabled = Key<Bool>("windowManagementEnabled", default: false)
+    static let windowGap = Key<Double>("windowGap", default: 0)
+    static let windowCycleSizes = Key<Bool>("windowCycleSizes", default: true)
+    static let windowIgnoredApps = Key<[String]>("windowIgnoredApps", default: [])
+
+    // MARK: Floating notes
+    static let floatingNotesEnabled = Key<Bool>("floatingNotesEnabled", default: true)
+    static let floatingNotesAutoSize = Key<Bool>("floatingNotesAutoSize", default: false)
+    static let floatingNotesShowTab = Key<Bool>("floatingNotesShowTab", default: true)
+    static let floatingNotesDefaultExtension = Key<String>("floatingNotesDefaultExtension", default: "md")
+    static let floatingNotesSidebarVisible = Key<Bool>("floatingNotesSidebarVisible", default: true)
+    static let floatingNotesOpacity = Key<Double>("floatingNotesOpacity", default: 0.95)
+    static let floatingNotesFontSize = Key<Double>("floatingNotesFontSize", default: 14)
+    static let floatingNotesMonospaced = Key<Bool>("floatingNotesMonospaced", default: false)
+
     // MARK: General
     static let menubarIcon = Key<Bool>("menubarIcon", default: true)
     static let showOnAllDisplays = Key<Bool>("showOnAllDisplays", default: false)

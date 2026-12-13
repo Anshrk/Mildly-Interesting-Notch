@@ -51,6 +51,12 @@ struct SettingsView: View {
                 NavigationLink(value: "Shelf") {
                     Label("Shelf", systemImage: "books.vertical")
                 }
+                NavigationLink(value: "Windows") {
+                    Label("Windows", systemImage: "rectangle.split.2x2")
+                }
+                NavigationLink(value: "Notes") {
+                    Label("Notes", systemImage: "note.text")
+                }
                 NavigationLink(value: "Shortcuts") {
                     Label("Shortcuts", systemImage: "keyboard")
                 }
@@ -85,6 +91,10 @@ struct SettingsView: View {
                     Charge()
                 case "Shelf":
                     Shelf()
+                case "Windows":
+                    WindowSettings()
+                case "Notes":
+                    NotesSettings()
                 case "Shortcuts":
                     Shortcuts()
                 case "Extensions":
@@ -853,7 +863,7 @@ struct About: View {
                 HStack(spacing: 30) {
                     Spacer(minLength: 0)
                     Button {
-                        if let url = URL(string: "https://github.com/TheBoredTeam/boring.notch") {
+                        if let url = URL(string: "https://github.com/Anshrk/Mildly-Interesting-Notch") {
                             NSWorkspace.shared.open(url)
                         }
                     } label: {
@@ -872,7 +882,7 @@ struct About: View {
             }
             VStack(spacing: 0) {
                 Divider()
-                Text("Made with 🫶🏻 by not so boring not.people")
+                Text("Based on Boring Notch by TheBoredTeam (GPL-3.0)")
                     .foregroundStyle(.secondary)
                     .padding(.top, 5)
                     .padding(.bottom, 7)
@@ -1534,6 +1544,7 @@ struct Shortcuts: View {
             Section {
                 KeyboardShortcuts.Recorder("Toggle Notch Open:", name: .toggleNotchOpen)
                 KeyboardShortcuts.Recorder("Open Clipboard History:", name: .clipboardHistoryPanel)
+                KeyboardShortcuts.Recorder("Toggle Floating Notes:", name: .toggleFloatingNotes)
             }
         }
         .accentColor(.effectiveAccent)

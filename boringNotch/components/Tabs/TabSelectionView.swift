@@ -5,29 +5,41 @@
 //  Created by Hugo Persson on 2024-08-25.
 //
 
+import Defaults
 import SwiftUI
 
 struct TabModel: Identifiable {
-    let id = UUID()
+    var id: String { label }
     let label: String
     let icon: String
     let view: NotchViews
 }
 
-let tabs = [
-    TabModel(label: "Home", icon: "house.fill", view: .home),
-    TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
-    TabModel(label: "Clipboard", icon: "doc.on.clipboard.fill", view: .clipboard),
-    TabModel(label: "Camera", icon: "web.camera.fill", view: .camera)
-]
+/// The tabs currently shown. The Notes tab only appears when floating notes and its tab are enabled.
+var tabs: [TabModel] {
+    var result = [
+        TabModel(label: "Home", icon: "house.fill", view: .home),
+        TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
+        TabModel(label: "Clipboard", icon: "doc.on.clipboard.fill", view: .clipboard),
+        TabModel(label: "Camera", icon: "web.camera.fill", view: .camera),
+    ]
+    if Defaults[.floatingNotesEnabled] && Defaults[.floatingNotesShowTab] {
+        result.append(TabModel(label: "Notes", icon: "note.text", view: .notes))
+    }
+    return result
+}
 
 struct TabSelectionView: View {
     @ObservedObject var coordinator = BoringViewCoordinator.shared
+    @Default(.floatingNotesEnabled) private var notesEnabled
+    @Default(.floatingNotesShowTab) private var notesTab
     @Namespace var animation
+    /// Reads the tab list in `body` so toggling the setting re-renders the row.
+    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; return tabs }
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(tabs) { tab in
-                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view) {
+            ForEach(currentTabs) { tab in
+                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, horizontalPadding: currentTabs.count > 4 ? 11 : 15) {
                         coordinator.selectTab(tab.view)
                     }
                     .frame(height: 26)
