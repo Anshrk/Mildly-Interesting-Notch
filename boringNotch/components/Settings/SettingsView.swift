@@ -54,9 +54,6 @@ struct SettingsView: View {
                 NavigationLink(value: "Volume") {
                     Label("Volume", systemImage: "speaker.wave.2")
                 }
-                NavigationLink(value: "Tasks") {
-                    Label("Tasks", systemImage: "cpu")
-                }
                 NavigationLink(value: "Windows") {
                     Label("Windows", systemImage: "rectangle.split.2x2")
                 }
@@ -99,8 +96,6 @@ struct SettingsView: View {
                     Shelf()
                 case "Volume":
                     MixerSettings()
-                case "Tasks":
-                    TaskManagerSettings()
                 case "Windows":
                     WindowSettings()
                 case "Notes":

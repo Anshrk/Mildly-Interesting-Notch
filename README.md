@@ -20,11 +20,7 @@ Fully offline and private: no network entitlement, no accounts, no analytics, no
 - [x] Swipe gestures, customizable shortcuts, per-display sizing
 - [x] Offline build: no update checks, no network entitlements
 
-### Task manager and camera (new in this branch)
-- [ ] Tasks tab in the notch: running apps with CPU and memory, sort by either, Apps or All processes (built)
-- [ ] Apps view adds an app's helper processes into the app's total (built)
-- [ ] Quit (graceful) and Force Quit (confirms first) (built)
-- [ ] Polls only while the Tasks tab is open; refresh interval setting (built)
+### Camera
 - [ ] Camera tab: flip (mirror on/off, remembered), take photo, switch camera when more than one is connected (built)
 - [ ] Photos are saved to `Pictures/Mildly Interesting Notch` and copied to the clipboard, saved as shown (built)
 

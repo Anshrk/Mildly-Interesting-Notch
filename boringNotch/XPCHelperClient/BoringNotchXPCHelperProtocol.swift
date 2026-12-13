@@ -7,18 +7,6 @@
 
 import Foundation
 
-/// One running process, as measured by the helper. Sent over XPC as JSON.
-struct ProcessSample: Codable {
-    var pid: Int32
-    var ppid: Int32
-    var uid: UInt32
-    var name: String
-    /// Memory footprint in bytes, like Activity Monitor's Memory column.
-    var footprint: UInt64
-    /// Total CPU time used so far. Callers subtract two samples to get a rate.
-    var cpuNanoseconds: UInt64
-}
-
 /// An app-owned audio process, as Core Audio reports it.
 struct AudioProcessInfo: Codable {
     var pid: Int32
@@ -64,10 +52,6 @@ struct MixerSnapshot: Codable {
     /// Replies [x, y, width, height, pid, windowHash] for that app's focused window, or nil.
     func focusedWindowInfo(pid: Int32, with reply: @escaping ([NSNumber]?) -> Void)
     /// Moves and resizes that app's focused window. Replies with the frame it ended up with: [x, y, width, height].
-    /// JSON-encoded `[ProcessSample]` for every process the helper is allowed to read.
-    func processSnapshot(with reply: @escaping (Data?) -> Void)
-    /// SIGTERM (or SIGKILL when `force`). Only the user's own processes, never pid 1 or the helper.
-    func terminateProcess(pid: Int32, force: Bool, with reply: @escaping (Bool) -> Void)
     // Per-app volume (Core Audio process taps, macOS 14.2+).
     /// JSON-encoded `MixerSnapshot`.
     func mixerSnapshot(with reply: @escaping (Data?) -> Void)

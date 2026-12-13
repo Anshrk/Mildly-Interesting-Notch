@@ -116,9 +116,7 @@
 		59D8C23C2E589FAA00147B33 /* VolumeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59D8C23B2E589FAA00147B33 /* VolumeManager.swift */; };
 		5D20BEA6A98D450B1D173F6E /* NotesNotchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C462F9EE5DD469240C449B2F /* NotesNotchView.swift */; };
 		659846F67E70DF94AA8D7C42 /* WindowSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5315B0AF5B34D7CBE8E53A7 /* WindowSettings.swift */; };
-		663E853BC7703820572E72AF /* TaskManagerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 129DF930FF43C06F17F339E8 /* TaskManagerSettings.swift */; };
 		68B66E1EA98D371455C2B7BA /* FloatingNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F6F51803FB0D95B8088CEB8 /* FloatingNotesView.swift */; };
-		721B3FCEFCC64EC8B18AACF2 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FC8EE017FE48F7B965EE62 /* TasksView.swift */; };
 		75A2708AB449305C2C91AB9F /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 523A4033B4B830F3556B4BA3 /* WindowManager.swift */; };
 		9592459FC2528944BFBD8DF3 /* MixerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91F75A87FC3F7737FB002A9 /* MixerView.swift */; };
 		9A0887322C7A693000C160EA /* TabButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0887312C7A693000C160EA /* TabButton.swift */; };
@@ -158,7 +156,6 @@
 		B574C25A0814863F12C15E9C /* MixerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462418BA2FCBEDE827D834C3 /* MixerSettings.swift */; };
 		C1A0B0010000000000000002 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A0B0010000000000000001 /* ClipboardManager.swift */; };
 		C1A0B0010000000000000004 /* ClipboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A0B0010000000000000003 /* ClipboardView.swift */; };
-		C45D33DE1FDFAACB6152F71A /* ProcessMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E24DECDA60B325CE2DF77C52 /* ProcessMonitor.swift */; };
 		DD0FDD05BE1690AA8B3E9918 /* MarkdownStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F88C945E25049ABD3906CF2 /* MarkdownStyler.swift */; };
 		E11C1DA9D89624059B4D5DB0 /* FloatingNotesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1C7A8CF31D4B956BD92A83E /* FloatingNotesManager.swift */; };
 		EC39C76B8F1CF4463F659CAC /* SyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DEDF475D0E57A8FF61E1B4D /* SyntaxHighlighter.swift */; };
@@ -201,7 +198,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		05FC8EE017FE48F7B965EE62 /* TasksView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasksView.swift; sourceTree = "<group>"; };
 		1100290B2E847E2800035A57 /* NSItemProvider+LoadHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSItemProvider+LoadHelpers.swift"; sourceTree = "<group>"; };
 		110029262E84FD4C00035A57 /* TemporaryFileStorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryFileStorageService.swift; sourceTree = "<group>"; };
 		110029292E8691B400035A57 /* FileShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileShareView.swift; sourceTree = "<group>"; };
@@ -262,7 +258,6 @@
 		11F748662EC9AC9600F841DB /* XPCHelperClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPCHelperClient.swift; sourceTree = "<group>"; };
 		11F748812ECB07A400F841DB /* MusicControlButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicControlButton.swift; sourceTree = "<group>"; };
 		11F748832ECB27DC00F841DB /* MusicSlotConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSlotConfigurationView.swift; sourceTree = "<group>"; };
-		129DF930FF43C06F17F339E8 /* TaskManagerSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TaskManagerSettings.swift; sourceTree = "<group>"; };
 		14288DD62C6E015000B9F80C /* AudioPlayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
 		14288DE72C6E01C800B9F80C /* ProgressIndicator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProgressIndicator.swift; sourceTree = "<group>"; };
 		14288E0B2C6F8EC000B9F80C /* AppIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcons.swift; sourceTree = "<group>"; };
@@ -347,7 +342,6 @@
 		C7D4C420BEC5D26B9C5C561D /* MixerManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MixerManager.swift; sourceTree = "<group>"; };
 		D22CFD42C6DFDBDCE615FEA9 /* FloatingNotesPanel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FloatingNotesPanel.swift; sourceTree = "<group>"; };
 		E1C7A8CF31D4B956BD92A83E /* FloatingNotesManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FloatingNotesManager.swift; sourceTree = "<group>"; };
-		E24DECDA60B325CE2DF77C52 /* ProcessMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProcessMonitor.swift; sourceTree = "<group>"; };
 		F38DE6472D8243E2008B5C6D /* BatteryActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryActivityManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -567,7 +561,6 @@
 				B1F747F82EC7E94000F841DB /* LottieView.swift */,
 				9928E9A44F0F5B3B3B18E7B4 /* FloatingNotes */,
 				7C9BF6AF61357775296EEDDD /* WindowManagement */,
-				F31EB5937224DB78C468FBA9 /* TaskManager */,
 				8E3B3D1FC6D358E63B60F84C /* Mixer */,
 			);
 			path = components;
@@ -587,7 +580,6 @@
 				59D8C23B2E589FAA00147B33 /* VolumeManager.swift */,
 				E1C7A8CF31D4B956BD92A83E /* FloatingNotesManager.swift */,
 				523A4033B4B830F3556B4BA3 /* WindowManager.swift */,
-				E24DECDA60B325CE2DF77C52 /* ProcessMonitor.swift */,
 				C7D4C420BEC5D26B9C5C561D /* MixerManager.swift */,
 			);
 			path = managers;
@@ -870,16 +862,6 @@
 			path = Clipboard;
 			sourceTree = "<group>";
 		};
-		F31EB5937224DB78C468FBA9 /* TaskManager */ = {
-			isa = PBXGroup;
-			children = (
-				05FC8EE017FE48F7B965EE62 /* TasksView.swift */,
-				129DF930FF43C06F17F339E8 /* TaskManagerSettings.swift */,
-			);
-			name = TaskManager;
-			path = TaskManager;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1155,9 +1137,6 @@
 				75A2708AB449305C2C91AB9F /* WindowManager.swift in Sources */,
 				38687DC6CB0DAEFF0B7F56F7 /* WindowAction.swift in Sources */,
 				659846F67E70DF94AA8D7C42 /* WindowSettings.swift in Sources */,
-				C45D33DE1FDFAACB6152F71A /* ProcessMonitor.swift in Sources */,
-				721B3FCEFCC64EC8B18AACF2 /* TasksView.swift in Sources */,
-				663E853BC7703820572E72AF /* TaskManagerSettings.swift in Sources */,
 				1865E5B315E24E1E219DD6AC /* MixerManager.swift in Sources */,
 				9592459FC2528944BFBD8DF3 /* MixerView.swift in Sources */,
 				B574C25A0814863F12C15E9C /* MixerSettings.swift in Sources */,

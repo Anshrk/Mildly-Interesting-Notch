@@ -262,41 +262,6 @@ final class XPCHelperClient: NSObject {
         }
     }
 
-    // MARK: - Processes
-
-    /// CPU time and memory for every process the helper may read. Empty if the helper is unreachable.
-    nonisolated func processSnapshot() async -> [ProcessSample] {
-        do {
-            let service = await MainActor.run {
-                ensureRemoteService()
-            }
-            let data: Data? = try await service.withContinuation { service, continuation in
-                service.processSnapshot { data in
-                    continuation.resume(returning: data)
-                }
-            }
-            guard let data else { return [] }
-            return (try? JSONDecoder().decode([ProcessSample].self, from: data)) ?? []
-        } catch {
-            return []
-        }
-    }
-
-    nonisolated func terminateProcess(pid: Int32, force: Bool) async -> Bool {
-        do {
-            let service = await MainActor.run {
-                ensureRemoteService()
-            }
-            return try await service.withContinuation { service, continuation in
-                service.terminateProcess(pid: pid, force: force) { success in
-                    continuation.resume(returning: success)
-                }
-            }
-        } catch {
-            return false
-        }
-    }
-
     // MARK: - Window management
 
     struct FocusedWindowInfo {
