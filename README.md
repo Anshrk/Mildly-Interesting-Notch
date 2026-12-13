@@ -3,7 +3,7 @@
 **Screen recording, per-app volume, window snapping, screenshots and notes, all inside the MacBook notch.**
 Free, open source (GPL-3.0), fully offline.
 
-![Volume mixer](docs/images/mixer.png)
+![Per-app volume mixer in the notch](docs/images/mixer-demo.gif)
 
 | Screenshot actions | Notes |
 | --- | --- |
