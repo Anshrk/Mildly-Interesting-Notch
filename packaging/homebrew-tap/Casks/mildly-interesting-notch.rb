@@ -1,6 +1,6 @@
 cask "mildly-interesting-notch" do
-  version "0.1.0"
-  sha256 "9e2473d606f6c630630d757774c39ad107b3411dc778adbf3be8061f703a8935"
+  version "0.2.0"
+  sha256 "7f96958f579995a7859ffb40814b997b8b2b1a0a815720f1634dd12e1ca9531e"
 
   url "https://github.com/Anshrk/Mildly-Interesting-Notch/releases/download/v#{version}/MildlyInterestingNotch-#{version}.zip"
   name "Mildly Interesting Notch"
