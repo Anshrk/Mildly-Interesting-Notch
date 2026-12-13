@@ -1,8 +1,64 @@
 # Mildly Interesting Notch
 
-A personal Swiss-army-knife for the MacBook notch. It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and is now maintained as its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource).
+**Screen recording, per-app volume, window snapping, screenshots and notes, all inside the MacBook notch.**
+Free, open source (GPL-3.0), fully offline.
 
-Fully offline and private: no network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
+![Volume mixer](docs/images/mixer.png)
+
+| Screenshot actions | Notes |
+| --- | --- |
+| ![Screenshot tab](docs/images/screenshot-tab.png) | ![Notes](docs/images/notes.png) |
+
+## What it does
+
+- **Screen recording** to MP4: area, window or full screen, system audio, optional microphone.
+- **Per-app volume** sliders and mute, plus output device switching.
+- **Window snapping**: halves, quarters, thirds, move between displays.
+- **Screenshots**: area, window, full screen, OCR and color picker; choose copy, save, pin or AirDrop afterwards.
+- **Floating Markdown notes** on a hotkey.
+
+It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
+
+## Install
+
+Requires macOS 14 Sonoma or later. Per-app volume in the Volume tab needs macOS 14.2 or later.
+
+### Option 1: Homebrew
+
+```bash
+brew tap Anshrk/tap
+brew trust Anshrk/tap
+brew install --cask mildly-interesting-notch
+```
+
+Recent Homebrew versions refuse to load casks from a third-party tap until you trust it, which is what `brew trust` does. Skip that line if your Homebrew doesn't have it. Homebrew also removes the macOS download warning for you (see the note under Option 2). To update or remove it:
+
+```bash
+brew upgrade --cask mildly-interesting-notch
+brew uninstall --cask mildly-interesting-notch          # keeps your notes and settings
+brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, history and settings
+```
+
+### Option 2: Download from GitHub Releases
+
+1. Open the [Releases page](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and download `MildlyInterestingNotch-<version>.zip` from the latest release.
+2. Unzip it and drag **Mildly Interesting Notch** into your **Applications** folder.
+3. Open it. macOS will refuse the first time, because the app is signed with a free developer certificate and is not notarized by Apple. Allow it once:
+   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Mildly Interesting Notch was blocked", then confirm.
+   - Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"`, then open it normally.
+
+### First launch
+
+The app lives in the notch and the menu bar. It asks for permissions only when you first use a feature that needs one:
+
+| Permission | Needed for |
+| --- | --- |
+| Accessibility | Window management shortcuts, replacing the system volume/brightness HUD, pasting from clipboard history |
+| System Audio Recording | Per-app volume in the Volume tab |
+| Camera | The camera tab |
+| Calendars and Reminders | The calendar view |
+
+If a feature does nothing, check **System Settings → Privacy & Security** for the permission above. Window management and the HUD replacement also have their own switches in the app's Settings.
 
 **Legend:** `[x]` done and tried by hand, `[ ]` not done. "Built" means it compiles but I haven't verified it by hand yet.
 
@@ -138,46 +194,6 @@ Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
 
 ---
 
-## Install
-
-Requires macOS 14 Sonoma or later. Per-app volume in the Volume tab needs macOS 14.2 or later.
-
-### Option 1: Homebrew
-
-```bash
-brew tap Anshrk/tap
-brew trust Anshrk/tap
-brew install --cask mildly-interesting-notch
-```
-
-Recent Homebrew versions refuse to load casks from a third-party tap until you trust it, which is what `brew trust` does. Skip that line if your Homebrew doesn't have it. Homebrew also removes the macOS download warning for you (see the note under Option 2). To update or remove it:
-
-```bash
-brew upgrade --cask mildly-interesting-notch
-brew uninstall --cask mildly-interesting-notch          # keeps your notes and settings
-brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, history and settings
-```
-
-### Option 2: Download from GitHub Releases
-
-1. Open the [Releases page](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and download `MildlyInterestingNotch-<version>.zip` from the latest release.
-2. Unzip it and drag **Mildly Interesting Notch** into your **Applications** folder.
-3. Open it. macOS will refuse the first time, because the app is signed with a free developer certificate and is not notarized by Apple. Allow it once:
-   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Mildly Interesting Notch was blocked", then confirm.
-   - Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"`, then open it normally.
-
-### First launch
-
-The app lives in the notch and the menu bar. It asks for permissions only when you first use a feature that needs one:
-
-| Permission | Needed for |
-| --- | --- |
-| Accessibility | Window management shortcuts, replacing the system volume/brightness HUD, pasting from clipboard history |
-| System Audio Recording | Per-app volume in the Volume tab |
-| Camera | The camera tab |
-| Calendars and Reminders | The calendar view |
-
-If a feature does nothing, check **System Settings → Privacy & Security** for the permission above. Window management and the HUD replacement also have their own switches in the app's Settings.
 
 ## Documentation
 
