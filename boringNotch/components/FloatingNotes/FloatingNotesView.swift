@@ -11,6 +11,7 @@ struct FloatingNotesView: View {
     @Default(.floatingNotesFontSize) private var fontSize
     @Default(.floatingNotesMonospaced) private var monospaced
     @Default(.floatingNotesSidebarVisible) private var sidebarVisible
+    @Default(.floatingNotesTransparent) private var transparent
 
     var body: some View {
         HStack(spacing: 0) {
@@ -22,7 +23,16 @@ struct FloatingNotesView: View {
             }
             editor
         }
-        .background(.regularMaterial)
+        .background {
+            // Solid black matches the notch; the frosted look is optional.
+            if transparent {
+                Rectangle().fill(.regularMaterial)
+            } else {
+                Color.black
+            }
+        }
+        // The notch is always dark, so the notes are too, whatever the Mac's appearance is.
+        .environment(\.colorScheme, .dark)
         .animation(.easeInOut(duration: 0.18), value: sidebarVisible)
     }
 
@@ -136,6 +146,13 @@ struct FloatingNotesView: View {
             .buttonStyle(.borderless)
             .keyboardShortcut("\\", modifiers: .command)
             .help(sidebarVisible ? "Hide sidebar (⌘\\)" : "Show sidebar (⌘\\)")
+            Button {
+                transparent.toggle()
+            } label: {
+                Image(systemName: transparent ? "circle.lefthalf.filled" : "circle.fill")
+            }
+            .buttonStyle(.borderless)
+            .help(transparent ? "Switch to a solid black background" : "Switch to a see-through background")
             if !sidebarVisible {
                 Button {
                     manager.createNote()

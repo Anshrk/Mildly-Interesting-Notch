@@ -1315,16 +1315,22 @@
         }
       }
     },
-    "1 second" : {
-
-    },
-    "2 seconds" : {
+    "3 seconds" : {
 
     },
     "5 seconds" : {
 
     },
+    "30 fps" : {
+
+    },
+    "60 fps" : {
+
+    },
     "A scratchpad that floats above other windows. Press the shortcut again, or Esc, to hide it. Notes are saved as Markdown files in Application Support/boringNotch/Notes." : {
+
+    },
+    "A thumbnail in the corner" : {
 
     },
     "About" : {
@@ -1729,6 +1735,9 @@
           }
         }
       }
+    },
+    "Actions in the notch" : {
+
     },
     "Add" : {
       "extractionState" : "stale",
@@ -2245,7 +2254,7 @@
         }
       }
     },
-    "All processes" : {
+    "After capturing, show" : {
 
     },
     "All-day" : {
@@ -2447,6 +2456,9 @@
           }
         }
       }
+    },
+    "Allow…" : {
+
     },
     "Always show full event titles" : {
       "localizations" : {
@@ -2848,10 +2860,10 @@
         }
       }
     },
-    "Apps (helper processes added in)" : {
+    "Apps that are playing sound show up here." : {
 
     },
-    "Apps that are playing sound show up here." : {
+    "Audio" : {
 
     },
     "Auto-scroll to next event" : {
@@ -3057,6 +3069,9 @@
         }
       }
     },
+    "Automatically copy to clipboard (off: copy from the notch tab)" : {
+
+    },
     "Automatically download updates" : {
       "localizations" : {
         "ar" : {
@@ -3156,6 +3171,9 @@
           }
         }
       }
+    },
+    "Automatically save to a file (off: save from the notch tab)" : {
+
     },
     "Automatically switch displays" : {
       "localizations" : {
@@ -4266,7 +4284,6 @@
       }
     },
     "Cancel" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4365,6 +4382,18 @@
           }
         }
       }
+    },
+    "Capture an area, the whole screen or a window. While this is off, none of the shortcuts below are active, so other apps (such as Shottr) can use them. After allowing Screen Recording, quit and reopen the app." : {
+
+    },
+    "Capture area:" : {
+
+    },
+    "Capture full screen:" : {
+
+    },
+    "Capture window:" : {
+
     },
     "Change media with horizontal gestures" : {
       "localizations" : {
@@ -5166,6 +5195,9 @@
         }
       }
     },
+    "Choose…" : {
+
+    },
     "Circle" : {
       "localizations" : {
         "ar" : {
@@ -5675,6 +5707,9 @@
         }
       }
     },
+    "Color picker" : {
+
+    },
     "Color Presets" : {
       "localizations" : {
         "ar" : {
@@ -6078,6 +6113,9 @@
     "Copy as Markdown" : {
 
     },
+    "Copy colors as" : {
+
+    },
     "Copy items on drag" : {
       "localizations" : {
         "ar" : {
@@ -6181,6 +6219,9 @@
     "Copy something and it will show up here.\nClick an item to paste it." : {
 
     },
+    "Copy text from area (OCR):" : {
+
+    },
     "Corner radius scaling" : {
       "localizations" : {
         "ar" : {
@@ -6281,7 +6322,7 @@
         }
       }
     },
-    "CPU" : {
+    "Countdown before starting" : {
 
     },
     "Currently selected: %@" : {
@@ -7189,9 +7230,6 @@
     "Default file extension" : {
 
     },
-    "Defaults" : {
-
-    },
     "Defaults match Rectangle, so turn one of them off if it is running. If a shortcut does nothing, another app (Raycast, for example) probably already uses it." : {
 
     },
@@ -7500,6 +7538,9 @@
           }
         }
       }
+    },
+    "Done" : {
+
     },
     "Download" : {
       "localizations" : {
@@ -8809,6 +8850,12 @@
         }
       }
     },
+    "Enable screen recording" : {
+
+    },
+    "Enable screenshot tools" : {
+
+    },
     "Enable shelf" : {
       "localizations" : {
         "ar" : {
@@ -9519,6 +9566,9 @@
     "Files" : {
 
     },
+    "Files are MP4 (H.264, with AAC audio). They are written in short pieces as you record, so if the app quits or crashes, what was recorded so far still plays. The notch and this app's other windows are left out of the recording." : {
+
+    },
     "Files dropped on the shelf will be shared via this service" : {
       "localizations" : {
         "ar" : {
@@ -9719,10 +9769,13 @@
         }
       }
     },
+    "Folder" : {
+
+    },
     "Font size: %lld" : {
 
     },
-    "Force Quit" : {
+    "Frame rate" : {
 
     },
     "Full screen behavior" : {
@@ -10527,6 +10580,9 @@
           }
         }
       }
+    },
+    "Hex (#FF8800)" : {
+
     },
     "Hide all-day events" : {
       "localizations" : {
@@ -11838,6 +11894,9 @@
         }
       }
     },
+    "Include the mouse cursor" : {
+
+    },
     "Inline" : {
       "localizations" : {
         "ar" : {
@@ -12139,9 +12198,6 @@
         }
       }
     },
-    "Lists running apps with CPU and memory, with Quit and Force Quit. It only reads processes while the Tasks tab is open. It reads other processes through the background helper, and Force Quit only works on your own processes." : {
-
-    },
     "Lottie JSON URL" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12442,6 +12498,9 @@
           }
         }
       }
+    },
+    "macOS will ask for microphone access the first time you record." : {
+
     },
     "Made with 🫶🏻 by not so boring not.people" : {
       "extractionState" : "stale",
@@ -13747,9 +13806,6 @@
         }
       }
     },
-    "Memory" : {
-
-    },
     "Mic %@" : {
       "localizations" : {
         "ar" : {
@@ -13849,6 +13905,15 @@
           }
         }
       }
+    },
+    "Mic off" : {
+
+    },
+    "Mic on" : {
+
+    },
+    "Microphone access is off" : {
+
     },
     "Mildly Interesting Notch" : {
 
@@ -15178,6 +15243,12 @@
     "No notes yet.\nPress New to write one." : {
 
     },
+    "No screenshot waiting.\nTake one with your screenshot shortcut." : {
+
+    },
+    "None" : {
+
+    },
     "Not Now" : {
       "localizations" : {
         "ar" : {
@@ -15277,6 +15348,9 @@
           }
         }
       }
+    },
+    "Not recording." : {
+
     },
     "Notch behavior" : {
       "localizations" : {
@@ -15679,6 +15753,12 @@
       }
     },
     "Notes" : {
+
+    },
+    "Nothing" : {
+
+    },
+    "Nothing was saved." : {
 
     },
     "Opacity" : {
@@ -16090,6 +16170,9 @@
         }
       }
     },
+    "Open Settings…" : {
+
+    },
     "Open shelf by default if items are present" : {
       "localizations" : {
         "ar" : {
@@ -16293,6 +16376,9 @@
         }
       }
     },
+    "Output" : {
+
+    },
     "Output device" : {
 
     },
@@ -16395,6 +16481,9 @@
           }
         }
       }
+    },
+    "Pick a color:" : {
+
     },
     "Pin to top" : {
 
@@ -17102,10 +17191,28 @@
         }
       }
     },
-    "Reading processes…" : {
+    "Ready to record" : {
 
     },
-    "Refresh every" : {
+    "Record area or window:" : {
+
+    },
+    "Record full screen:" : {
+
+    },
+    "Record system audio" : {
+
+    },
+    "Record the microphone" : {
+
+    },
+    "Recording" : {
+
+    },
+    "Recording starts…  (press the shortcut again to cancel)" : {
+
+    },
+    "Records an area, a window or the whole screen to an MP4. Press the shortcut and pick what to record; the notch then shows options and a Start button (pressing the shortcut again also starts). Press the shortcut once more to stop. While this is off, the shortcuts are released. Uses the same Screen Recording permission as screenshots." : {
 
     },
     "Release name" : {
@@ -17917,6 +18024,9 @@
         }
       }
     },
+    "Reset" : {
+
+    },
     "Reset All App Volumes to 100%" : {
 
     },
@@ -18228,6 +18338,9 @@
     "Restore Default Shortcuts" : {
 
     },
+    "RGB (rgb(255, 136, 0))" : {
+
+    },
     "Running" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -18329,7 +18442,25 @@
         }
       }
     },
+    "Saved" : {
+
+    },
+    "Saving…" : {
+
+    },
+    "Screen Recording access is off" : {
+
+    },
+    "Screen Recording access is on" : {
+
+    },
+    "Screenshots" : {
+
+    },
     "Search notes" : {
+
+    },
+    "See-through (frosted) background" : {
 
     },
     "Select the music source you want to use. You can change this later in the app settings." : {
@@ -18943,13 +19074,7 @@
     "Shortcuts do nothing while one of these apps is in front." : {
 
     },
-    "Show" : {
-
-    },
     "Show a Notes tab in the notch" : {
-
-    },
-    "Show a Tasks tab in the notch" : {
 
     },
     "Show a Volume tab in the notch" : {
@@ -20465,6 +20590,9 @@
         }
       }
     },
+    "Show the mouse cursor" : {
+
+    },
     "Slider color" : {
       "localizations" : {
         "ar" : {
@@ -20868,9 +20996,6 @@
         }
       }
     },
-    "Sort by" : {
-
-    },
     "Speed" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -21071,6 +21196,12 @@
           }
         }
       }
+    },
+    "Start" : {
+
+    },
+    "Stop" : {
+
     },
     "Stop ignoring this app" : {
 
@@ -21277,6 +21408,12 @@
         }
       }
     },
+    "Switch to a see-through background" : {
+
+    },
+    "Switch to a solid black background" : {
+
+    },
     "System" : {
       "localizations" : {
         "ar" : {
@@ -21480,7 +21617,13 @@
     "Take photo" : {
 
     },
-    "Tasks" : {
+    "The microphone needs macOS 15 or later." : {
+
+    },
+    "The notch closes when you press Start." : {
+
+    },
+    "These are the starting choices. Before each recording starts, the notch shows a panel where you can change them (including switching the microphone on) and press Start. While recording, the notch has a Mic on/off button, so you can mute yourself without stopping. The microphone is saved as its own audio track, separate from system audio." : {
 
     },
     "Time to Full Charge: %lld min" : {
@@ -21888,6 +22031,9 @@
           }
         }
       }
+    },
+    "Turn the microphone on or off while recording" : {
+
     },
     "Two-finger swipe up on notch to close, two-finger swipe down on notch to open when **Open notch on hover** option is disabled" : {
       "localizations" : {
@@ -22397,6 +22543,9 @@
       }
     },
     "Unpin" : {
+
+    },
+    "Unpin (or press Esc)" : {
 
     },
     "Upgrade to Pro" : {
@@ -23003,6 +23152,9 @@
         }
       }
     },
+    "Video" : {
+
+    },
     "View on GitHub: pear-devs/pear-desktop" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -23508,6 +23660,9 @@
       }
     },
     "Windows" : {
+
+    },
+    "With the notch option, the notch opens to a Screenshot tab with the capture and buttons to copy, save, pin, copy its text, or send it by AirDrop. The tab goes away when you press Done or after ten minutes. Screenshots are PNG files at full retina resolution." : {
 
     },
     "You can now enjoy the app. If you want to tweak things further, you can always visit the settings." : {

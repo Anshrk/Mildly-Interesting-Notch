@@ -38,6 +38,7 @@ Fully offline and private: no network entitlement, no accounts, no analytics, no
 - [ ] Export as `.md`, copy as Markdown, duplicate (built)
 - [ ] Notes tab in the notch: compact list, click to open in the panel (built)
 - [ ] Share via AirDrop, and Export, with an editable file name and extension; default extension is a setting, `md` out of the box (built)
+- [ ] Solid black background that matches the notch, with a button in the notes footer (and a setting) to switch to a see-through frosted one (built)
 - [ ] Collapsible notes sidebar, remembered between launches, ⌘\ (built)
 - [ ] Tutorial note: pinned first note on a fresh install, re-add from the ••• menu (built)
 - [ ] Copy as rich text
@@ -71,17 +72,43 @@ Hotkeys only, no icon. Settings → Windows. Off by default.
 - [ ] Verified on multiple displays arranged above, below and beside the main one
 - [ ] Optional drag-to-edge snapping with a preview overlay
 
-### 4. Screenshot tool
-- [ ] Area, fullscreen and window capture, copy and/or save
-- [ ] Annotation editor: arrow, shapes, text, highlighter, blur, number badges, crop, undo/redo
-- [ ] Pixel ruler, color picker, OCR, pin to screen, backdrop/beautify
-- [ ] Later: scrolling capture, delayed capture, history
+### 4. Screenshot tool (replacing Shottr)
+Settings → Screenshots. Off by default; needs the Screen Recording permission. Built in slices.
+
+Slice 1, capture:
+- [ ] Capture area (drag, size readout, Esc cancels, Space switches to picking a window) (built)
+- [ ] Capture full screen (the screen under the mouse) and capture a window (built)
+- [ ] Retina PNG, copy to clipboard and/or save to a folder you choose (built)
+- [ ] Notch Screenshot tab: after a capture the notch opens to a tab with the capture and buttons for Copy, Save, Pin, Copy Text (OCR), AirDrop and Discard. The tab exists only while a capture is waiting (built)
+- [ ] Nothing is copied or saved until you click it in the notch tab. Automatic copy and automatic save are optional settings, both off by default. Choose where the actions show: notch tab, corner thumbnail, or nothing (built)
+- [ ] Corner thumbnail alternative: copy, pin to screen, show in Finder (built)
+- [ ] Pin to screen: a screenshot as a floating always-on-top window (built)
+- [ ] OCR: select an area and the recognized text is copied (Vision) (built)
+- [ ] Color picker: copies hex or RGB (built)
+- [ ] Every shortcut configurable; hotkeys are released while the feature is off (built). Defaults: area ⌘⇧2, full screen ⌘⇧1, copy text ⌃⌥⌘O, window ⌃⌥⇧W, color picker ⌃⌥⇧C
+
+Slice 2, editor (not started):
+- [ ] Annotation editor opened from the thumbnail: arrow, rectangle, ellipse, line, text, highlighter, blur/pixelate, number badges, crop, undo/redo, export
+
+Slice 3, Shottr-style utilities (not started):
+- [ ] Pixel ruler / measure
+- [ ] Backdrop / beautify: padding, background, shadow and rounded corners on export
+- [ ] Later: scrolling capture, delayed capture, history of recent shots
 
 ### 5. Screen recording
-- [ ] Full screen, display, window or region, with system audio and microphone
-- [ ] Start/stop hotkey, indicator and timer, live activity in the notch
-- [ ] Frame rate, cursor and click highlighting, countdown, GIF export
-- [ ] Finalizes the file if the app quits mid-recording
+Settings → Recording. Off by default; uses the same Screen Recording permission as screenshots.
+- [x] Record an area, a window or the full screen to an MP4 (H.264), at 30 or 60 fps, area confirmed
+- [ ] Shortcuts: ⌃⌥⇧R records an area or window, ⌃⌥⇧G records the full screen; press the shortcut to choose, again to start, and once more to stop (built)
+- [x] Ready panel in the notch before recording: shows what will be recorded, with Microphone and System audio switches and Start / Cancel (pressing the shortcut again also starts). The notch then closes and stays closed while recording
+- [ ] Recording tab in the notch while recording: live timer, Stop and a live Mic button if you open the notch; after stopping it offers Show in Finder, Open and Done (built)
+- [x] System audio
+- [ ] Microphone as a separate audio track, off by default. Needs macOS 15. Switching it off while recording writes silence instead of leaving a gap, because a gap in the middle of the track made the file writer fail and the recording was lost (fixed, retest needed). The microphone stays in use by macOS until the recording ends, even while muted
+- [ ] Optional countdown, cursor on/off, choice of output folder (built)
+- [ ] The notch and this app's other windows are left out of the recording (built)
+- [ ] Safe if the app quits: quitting the app finishes the file first (built). Crash safety is NOT working as intended: a file from a recording that was never finished only plays its first few seconds (the rest has no index). The fragment setting does not produce fragments for MP4 here; needs a separate test, for example with a QuickTime .mov
+- [ ] If the file writer fails mid-recording, recording stops and the part already written is kept (it used to be deleted). Samples with bad timestamps are skipped, and the full error is logged (built, not yet confirmed to fix the failure seen at 21:24)
+- [ ] Recording indicator in the closed notch
+- [ ] Pause and resume, GIF export
 
 ### 6. Volume mixer
 Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
@@ -100,7 +127,8 @@ Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
 - [ ] Opt-in auto-tiling (master and stack per display, `AXObserver`, clear off switch)
 
 ### Housekeeping
-- [ ] Publish the `v0.1.0` GitHub release and create the `homebrew-tap` repository (the Install section above works once both exist; `scripts/release.sh` produces the zip and the cask file)
+- [x] Developer documentation in `docs/`: setup, architecture, recipes for adding things, how each feature works, permissions and signing, releasing, troubleshooting, decisions, learning resources. Keep it in step with the code
+- [x] Published the `v0.1.0` GitHub release and the `homebrew-tap` repository (`scripts/release.sh` produces the zip and the cask file for the next one)
 - [x] Own bundle id (`mildlyinteresting.notch`)
 - [x] README is the single place for the feature list and progress
 - [x] User-visible name is "Mildly Interesting Notch" (app, windows, menus, permission text, About links)
@@ -150,6 +178,10 @@ The app lives in the notch and the menu bar. It asks for permissions only when y
 | Calendars and Reminders | The calendar view |
 
 If a feature does nothing, check **System Settings → Privacy & Security** for the permission above. Window management and the HUD replacement also have their own switches in the app's Settings.
+
+## Documentation
+
+Full documentation for working on the project yourself is in [`docs/`](docs/README.md): [getting started](docs/01-getting-started.md), [architecture](docs/02-architecture.md), [how to add things](docs/03-recipes.md), [how each feature works](docs/04-features.md), [permissions and signing](docs/05-permissions-and-signing.md), [releasing](docs/06-releasing.md), [troubleshooting](docs/07-troubleshooting.md), [design decisions](docs/08-decisions.md) and [learning resources](docs/09-learning.md).
 
 ## Build from source
 

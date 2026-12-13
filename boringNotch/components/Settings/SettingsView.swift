@@ -51,6 +51,12 @@ struct SettingsView: View {
                 NavigationLink(value: "Shelf") {
                     Label("Shelf", systemImage: "books.vertical")
                 }
+                NavigationLink(value: "Recording") {
+                    Label("Recording", systemImage: "record.circle")
+                }
+                NavigationLink(value: "Screenshots") {
+                    Label("Screenshots", systemImage: "camera.viewfinder")
+                }
                 NavigationLink(value: "Volume") {
                     Label("Volume", systemImage: "speaker.wave.2")
                 }
@@ -94,6 +100,10 @@ struct SettingsView: View {
                     Charge()
                 case "Shelf":
                     Shelf()
+                case "Recording":
+                    RecordingSettings()
+                case "Screenshots":
+                    ScreenshotSettings()
                 case "Volume":
                     MixerSettings()
                 case "Windows":

@@ -13,6 +13,7 @@ struct NotesSettings: View {
     @Default(.floatingNotesShowTab) private var showTab
     @Default(.floatingNotesDefaultExtension) private var fileExtension
     @Default(.floatingNotesOpacity) private var opacity
+    @Default(.floatingNotesTransparent) private var transparent
     @Default(.floatingNotesFontSize) private var fontSize
     @Default(.floatingNotesMonospaced) private var monospaced
 
@@ -54,6 +55,7 @@ struct NotesSettings: View {
                         .onChange(of: opacity) { _, _ in FloatingNotesManager.shared.applyOpacity() }
                 }
                 Stepper("Font size: \(Int(fontSize))", value: $fontSize, in: 10...32)
+                Toggle("See-through (frosted) background", isOn: $transparent)
                 Toggle("Monospaced font", isOn: $monospaced)
                 Toggle("Auto-size window to fit the note", isOn: $autoSize)
             }

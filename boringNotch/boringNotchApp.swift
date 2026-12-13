@@ -72,7 +72,40 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    /// Opens the notch (on the screen under the mouse) showing the given tab.
+    func openNotch(showing view: NotchViews) {
+        var viewModel = vm
+        if Defaults[.showOnAllDisplays] {
+            let mouse = NSEvent.mouseLocation
+            if let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }),
+               let uuid = screen.displayUUID, let screenViewModel = viewModels[uuid] {
+                viewModel = screenViewModel
+            }
+        }
+        closeNotchTask?.cancel()
+        closeNotchTask = nil
+        coordinator.currentView = view
+        viewModel.open()
+    }
+
+    /// Closes the notch on the screen under the mouse.
+    func closeNotch() {
+        var viewModel = vm
+        if Defaults[.showOnAllDisplays] {
+            let mouse = NSEvent.mouseLocation
+            if let screen = NSScreen.screens.first(where: { $0.frame.contains(mouse) }),
+               let uuid = screen.displayUUID, let screenViewModel = viewModels[uuid] {
+                viewModel = screenViewModel
+            }
+        }
+        closeNotchTask?.cancel()
+        closeNotchTask = nil
+        viewModel.close()
+    }
+
     func applicationWillTerminate(_ notification: Notification) {
+        // Finish any recording in progress, so the file is complete and playable.
+        ScreenRecordingManager.shared.finishForQuit()
         FloatingNotesManager.shared.flushPendingSaves()
         NotificationCenter.default.removeObserver(self)
         if let observer = screenLockedObserver {
@@ -414,6 +447,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         ClipboardManager.shared.start()
 
         WindowManager.shared.start()
+        ScreenshotSession.shared.showInNotch = { [weak self] in self?.openNotch(showing: .screenshot) }
+        ScreenRecordingManager.shared.showInNotch = { [weak self] in self?.openNotch(showing: .recording) }
+        ScreenRecordingManager.shared.hideNotch = { [weak self] in self?.closeNotch() }
+        ScreenRecordingManager.shared.start()
+        ScreenshotManager.shared.start()
 
         KeyboardShortcuts.onKeyDown(for: .toggleFloatingNotes) {
             FloatingNotesManager.shared.toggle()

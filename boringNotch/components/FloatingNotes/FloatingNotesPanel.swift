@@ -23,6 +23,9 @@ final class FloatingNotesPanel: NSPanel {
         )
 
         isFloatingPanel = true
+        appearance = NSAppearance(named: .darkAqua)
+        isOpaque = false
+        backgroundColor = .clear
         level = .floating
         hidesOnDeactivate = false
         becomesKeyOnlyIfNeeded = false

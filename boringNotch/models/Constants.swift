@@ -73,6 +73,28 @@ extension Defaults.Keys {
     static let cameraMirrored = Key<Bool>("cameraMirrored", default: true)
     static let cameraDeviceID = Key<String?>("cameraDeviceID", default: nil)
 
+    // MARK: Screen recording
+    static let recordingEnabled = Key<Bool>("recordingEnabled", default: false)
+    static let recordingFPS = Key<Int>("recordingFPS", default: 30)
+    static let recordingCursor = Key<Bool>("recordingCursor", default: true)
+    static let recordingSystemAudio = Key<Bool>("recordingSystemAudio", default: true)
+    /// Whether new recordings start with the microphone on. It can be switched live in the notch.
+    static let recordingMicrophone = Key<Bool>("recordingMicrophone", default: false)
+    static let recordingCountdown = Key<Int>("recordingCountdown", default: 0)
+    static let recordingFolderBookmark = Key<Data?>("recordingFolderBookmark", default: nil)
+    static let recordingFolderPath = Key<String?>("recordingFolderPath", default: nil)
+
+    // MARK: Screenshots
+    static let screenshotEnabled = Key<Bool>("screenshotEnabled", default: false)
+    static let screenshotCopyToClipboard = Key<Bool>("screenshotCopyToClipboard", default: false)
+    static let screenshotSaveToFile = Key<Bool>("screenshotSaveToFile", default: false)
+    /// "notch" (a Screenshot tab), "thumbnail" (corner) or "none".
+    static let screenshotPresentation = Key<String>("screenshotPresentation", default: "notch")
+    static let screenshotIncludeCursor = Key<Bool>("screenshotIncludeCursor", default: false)
+    static let screenshotFolderBookmark = Key<Data?>("screenshotFolderBookmark", default: nil)
+    static let screenshotFolderPath = Key<String?>("screenshotFolderPath", default: nil)
+    static let screenshotColorFormat = Key<String>("screenshotColorFormat", default: "hex")
+
     // MARK: Volume mixer
     static let mixerEnabled = Key<Bool>("mixerEnabled", default: true)
     /// Per-app volume (0...1) by bundle identifier. Apps at 100% are not stored.
@@ -90,6 +112,8 @@ extension Defaults.Keys {
     static let floatingNotesShowTab = Key<Bool>("floatingNotesShowTab", default: true)
     static let floatingNotesDefaultExtension = Key<String>("floatingNotesDefaultExtension", default: "md")
     static let floatingNotesSidebarVisible = Key<Bool>("floatingNotesSidebarVisible", default: true)
+    /// false: solid black like the notch. true: frosted, see-through background.
+    static let floatingNotesTransparent = Key<Bool>("floatingNotesTransparent", default: false)
     static let floatingNotesOpacity = Key<Double>("floatingNotesOpacity", default: 0.95)
     static let floatingNotesFontSize = Key<Double>("floatingNotesFontSize", default: 14)
     static let floatingNotesMonospaced = Key<Bool>("floatingNotesMonospaced", default: false)

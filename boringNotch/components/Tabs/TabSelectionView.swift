@@ -16,7 +16,7 @@ struct TabModel: Identifiable {
 }
 
 /// The tabs currently shown. The Notes tab only appears when floating notes and its tab are enabled.
-var tabs: [TabModel] {
+@MainActor var tabs: [TabModel] {
     var result = [
         TabModel(label: "Home", icon: "house.fill", view: .home),
         TabModel(label: "Shelf", icon: "tray.fill", view: .shelf),
@@ -29,6 +29,13 @@ var tabs: [TabModel] {
     if Defaults[.mixerEnabled] {
         result.append(TabModel(label: "Volume", icon: "speaker.wave.2.fill", view: .mixer))
     }
+    if ScreenRecordingManager.shared.isActive {
+        result.insert(TabModel(label: "Recording", icon: "record.circle", view: .recording), at: 0)
+    }
+    if ScreenshotSession.shared.hasPending {
+        // First, so it is never pushed under the camera cutout by the other tabs.
+        result.insert(TabModel(label: "Screenshot", icon: "camera.viewfinder", view: .screenshot), at: 0)
+    }
     return result
 }
 
@@ -37,13 +44,15 @@ struct TabSelectionView: View {
     @Default(.floatingNotesEnabled) private var notesEnabled
     @Default(.floatingNotesShowTab) private var notesTab
     @Default(.mixerEnabled) private var mixerTab
+    @ObservedObject private var screenshotSession = ScreenshotSession.shared
+    @ObservedObject private var recorder = ScreenRecordingManager.shared
     @Namespace var animation
     /// Reads the tab list in `body` so toggling the setting re-renders the row.
-    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; _ = mixerTab; return tabs }
+    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; _ = mixerTab; _ = screenshotSession.pending; _ = recorder.state; return tabs }
     var body: some View {
         HStack(spacing: 0) {
             ForEach(currentTabs) { tab in
-                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, horizontalPadding: currentTabs.count > 5 ? 8 : (currentTabs.count > 4 ? 11 : 15)) {
+                    TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, horizontalPadding: currentTabs.count > 6 ? 4 : (currentTabs.count > 5 ? 8 : (currentTabs.count > 4 ? 11 : 15))) {
                         coordinator.selectTab(tab.view)
                     }
                     .frame(height: 26)

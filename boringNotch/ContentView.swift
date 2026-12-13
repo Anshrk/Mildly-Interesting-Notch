@@ -363,6 +363,12 @@ struct ContentView: View {
                     case .mixer:
                         MixerView()
                             .transition(tabSlide)
+                    case .screenshot:
+                        ScreenshotActionsView()
+                            .transition(tabSlide)
+                    case .recording:
+                        RecordingTabView()
+                            .transition(tabSlide)
                     }
                 }
                 .background(TabSwipeMonitor())
