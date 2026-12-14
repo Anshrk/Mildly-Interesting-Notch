@@ -16,7 +16,7 @@ struct MixerView: View {
             systemRow
 
             if mixer.apps.isEmpty {
-                Text("Apps that are playing sound show up here.")
+                Text("Nothing is playing right now. Apps show up here when they play sound.")
                     .font(.system(size: 12))
                     .foregroundStyle(.gray)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -97,7 +97,7 @@ private struct MixerAppRow: View {
                 .frame(width: 96, alignment: .leading)
 
             if app.unavailable {
-                Text("Unavailable. Allow System Audio Recording in Privacy settings.")
+                Text("Can't change this app's volume. Allow System Audio Recording in Privacy settings.")
                     .font(.system(size: 10))
                     .foregroundStyle(.orange)
                     .lineLimit(2)

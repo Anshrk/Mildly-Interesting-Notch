@@ -42,6 +42,9 @@ final class MixerManager: ObservableObject {
 
     // MARK: - Polling (only while the Volume tab is open)
 
+    /// Apps that were playing at the last refresh, to notice when one starts.
+    private var previouslyOutputting: Set<String> = []
+
     func start() {
         guard task == nil else { return }
         task = Task { [weak self] in
@@ -67,6 +70,7 @@ final class MixerManager: ObservableObject {
         }
 
         var result: [MixerApp] = []
+        var nowOutputting: Set<String> = []
         for app in running {
             guard let key = app.bundleIdentifier else { continue }
             let pid = app.processIdentifier
@@ -80,23 +84,39 @@ final class MixerManager: ObservableObject {
             let gain = saved[key] ?? 1
             let session = snapshot.sessions.first { $0.key == key }
             let failed = session?.failed == true
+            let wasOutputting = previouslyOutputting.contains(key)
 
             // Show apps that are playing, or that have a volume set so it can be changed back.
             guard outputting || gain < 1 || session != nil else { continue }
             result.append(MixerApp(
                 id: key, name: app.localizedName ?? key, pid: pid, icon: app.icon,
-                outputting: outputting, gain: gain, unavailable: failed
+                outputting: outputting, gain: gain, unavailable: Self.showsUnavailable(failed: failed, outputting: outputting)
             ))
+            if outputting { nowOutputting.insert(key) }
 
             // A saved volume is applied again when the app starts playing, even after a relaunch.
-            if gain < 1, outputting, session == nil, !failed {
+            if Self.shouldReapply(gain: gain, outputting: outputting, hasSession: session != nil, failed: failed, wasOutputting: wasOutputting) {
                 _ = await XPCHelperClient.shared.setAppVolume(key: key, mainPID: pid, gain: Float(gain))
             }
         }
+        previouslyOutputting = nowOutputting
         apps = result.sorted {
             if $0.outputting != $1.outputting { return $0.outputting }
             return $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
         }
+    }
+
+    // MARK: - Rules
+
+    /// The "allow System Audio Recording" warning only makes sense for an app that is playing sound.
+    static func showsUnavailable(failed: Bool, outputting: Bool) -> Bool { failed && outputting }
+
+    /// Whether to apply a saved volume to an app now. It applies when the app is playing below 100%
+    /// and has no tap yet. A tap that failed is not retried every refresh, only when the app has just
+    /// started playing, so a real permission problem does not retry every two seconds.
+    static func shouldReapply(gain: Double, outputting: Bool, hasSession: Bool, failed: Bool, wasOutputting: Bool) -> Bool {
+        guard gain < 1, outputting, !hasSession else { return false }
+        return !failed || !wasOutputting
     }
 
     // MARK: - Changing volume
@@ -113,8 +133,10 @@ final class MixerManager: ObservableObject {
         }
         Task {
             let ok = await XPCHelperClient.shared.setAppVolume(key: app.id, mainPID: app.pid, gain: Float(clamped))
+            // Failing to tap an app that is not playing is normal: there is nothing to tap yet, and
+            // the saved volume is applied when it starts. Only a playing app points to a permission problem.
             if !ok, let index = apps.firstIndex(where: { $0.id == app.id }) {
-                apps[index].unavailable = true
+                apps[index].unavailable = Self.showsUnavailable(failed: true, outputting: apps[index].outputting)
             }
         }
     }
