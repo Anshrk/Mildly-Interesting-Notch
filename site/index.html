@@ -9,7 +9,13 @@
 <meta property="og:description" content="Screen recording, per-app volume, window snapping, screenshots and notes inside the MacBook notch. Free, open source and offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anshrk.github.io/Mildly-Interesting-Notch/">
-<meta property="og:image" content="https://anshrk.github.io/Mildly-Interesting-Notch/images/screenshot-tab.png">
+<meta property="og:image" content="https://anshrk.github.io/Mildly-Interesting-Notch/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <style>
   :root {
@@ -38,7 +44,9 @@
 
   header.top { position: sticky; top: 0; z-index: 10; background: rgba(7,8,10,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-  .brand { font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; display: block; }
+  .hero-icon { width: 96px; height: 96px; display: block; margin: 0 auto 18px; filter: drop-shadow(0 14px 30px rgba(124,196,255,.22)); }
   nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
   nav a:hover { color: var(--text); }
   @media (max-width: 640px) { nav a.hide-sm { display: none; } }
@@ -110,7 +118,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Mildly Interesting Notch</a>
+    <a class="brand" href="#top"><img src="images/icon.png" width="28" height="28" alt="">Mildly Interesting Notch</a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#compare">How it differs</a>
@@ -123,6 +131,7 @@
 <main id="top">
   <div class="wrap">
     <div class="hero">
+      <img class="hero-icon" src="images/icon.png" width="96" height="96" alt="The Mildly Interesting Notch app icon: a dark rounded square with a notch holding three blue dots">
       <span class="pill">Free · Open source · Works offline</span>
       <h1>The MacBook notch, made useful.</h1>
       <p class="lead">Screen recording, per-app volume, window snapping, screenshots and notes, all in the space around your notch. One small app instead of five.</p>

@@ -1,3 +1,5 @@
+<p align="center"><img src="site/images/icon.png" width="112" alt="Mildly Interesting Notch app icon"></p>
+
 # Mildly Interesting Notch
 
 **Screen recording, per-app volume, window snapping, screenshots and notes, all inside the MacBook notch.**
