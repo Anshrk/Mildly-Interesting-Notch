@@ -9,7 +9,13 @@
 <meta property="og:description" content="Screen recording, per-app volume, window snapping, screenshots and notes inside the MacBook notch. Free, open source and offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anshrk.github.io/Mildly-Interesting-Notch/">
-<meta property="og:image" content="https://anshrk.github.io/Mildly-Interesting-Notch/images/screenshot-tab.png">
+<meta property="og:image" content="https://anshrk.github.io/Mildly-Interesting-Notch/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <style>
   :root {
@@ -38,7 +44,9 @@
 
   header.top { position: sticky; top: 0; z-index: 10; background: rgba(7,8,10,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-  .brand { font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  .brand img { width: 28px; height: 28px; display: block; }
+  .hero-icon { width: 96px; height: 96px; display: block; margin: 0 auto 18px; filter: drop-shadow(0 14px 30px rgba(124,196,255,.22)); }
   nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
   nav a:hover { color: var(--text); }
   @media (max-width: 640px) { nav a.hide-sm { display: none; } }
@@ -70,6 +78,10 @@
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .card .ico { font-size: 22px; margin-bottom: 10px; display: block; }
 
+  .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .demos { grid-template-columns: 1fr; } }
+  .demos figure.wide { grid-column: 1 / -1; max-width: 760px; width: 100%; justify-self: center; }
+  .demos img { background: #000; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
   figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
@@ -110,7 +122,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Mildly Interesting Notch</a>
+    <a class="brand" href="#top"><img src="images/icon.png" width="28" height="28" alt="">Mildly Interesting Notch</a>
     <nav aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#compare">How it differs</a>
@@ -123,6 +135,7 @@
 <main id="top">
   <div class="wrap">
     <div class="hero">
+      <img class="hero-icon" src="images/icon.png" width="96" height="96" alt="The Mildly Interesting Notch app icon: a dark rounded square with a notch holding three blue dots">
       <span class="pill">Free · Open source · Works offline</span>
       <h1>The MacBook notch, made useful.</h1>
       <p class="lead">Screen recording, per-app volume, window snapping, screenshots and notes, all in the space around your notch. One small app instead of five.</p>
@@ -133,9 +146,9 @@
       <p class="fine">macOS 14 Sonoma or later · A fork of <a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a></p>
 
       <div class="notch-demo">
-        <img src="images/mixer-demo.gif" width="800" height="257" alt="The notch opening to the Volume tab, with separate volume sliders for Brave, Safari and Spotify being dragged">
+        <img src="images/recording-flow.gif" width="800" height="440" alt="Dragging an area on the screen, the notch opening a Ready to record panel, pressing Start, a live timer with a Stop button, then a Saved panel with Show in Finder, Open and Done">
       </div>
-      <p class="caption">Open the notch and switch to the Volume tab: one slider per app that is playing sound.</p>
+      <p class="caption">Screen recording: pick an area, press Start, press Stop. The recording is saved as an MP4.</p>
     </div>
   </div>
 
@@ -166,6 +179,43 @@
         <figure>
           <img src="images/notes.png" width="1190" height="388" loading="lazy" alt="The Notes tab in the notch listing a pinned welcome note and a new note">
           <figcaption>Notes live in the notch and open in a floating panel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <h2>Watch it work</h2>
+      <p class="sub">Short clips of the real app. Nothing is mocked up.</p>
+      <div class="demos">
+        <figure>
+          <img src="images/screenshot-flow.gif" width="800" height="440" loading="lazy" alt="Dragging a selection over some text, the notch opening with Copy, Save, Pin, Copy Text, AirDrop and Discard, then Copy Text copying 68 characters">
+          <figcaption><strong>Screenshots.</strong> Drag an area and the notch asks what to do. Here, Copy Text reads the words from the picture.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mixer-demo.gif" width="760" height="245" loading="lazy" alt="The notch opening to the Volume tab, then separate volume sliders for Brave, Safari and Spotify being dragged">
+          <figcaption><strong>Per-app volume.</strong> One slider and mute per app that is playing sound.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/shelf-drag-in.gif" width="760" height="358" loading="lazy" alt="Selecting four files in Finder and dragging them up into the notch, where the shelf shows them">
+          <figcaption><strong>Shelf: drag files in.</strong> Drop files on the notch to park them. (The shelf comes from Boring Notch.)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/shelf-drag-out.gif" width="760" height="358" loading="lazy" alt="Dragging two files out of the notch shelf into a Finder folder">
+          <figcaption><strong>Shelf: drag them back out</strong> into any folder, one at a time.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/notes-typing.gif" width="760" height="364" loading="lazy" alt="Typing a note with a checklist into the floating notes window, with Markdown styled as it is typed">
+          <figcaption><strong>Floating notes.</strong> Markdown is styled as you type, and the characters stay in the file. Sped up.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/notes-welcome.gif" width="640" height="306" loading="lazy" alt="Scrolling the built-in welcome note in the notes window, with a sidebar of notes">
+          <figcaption><strong>Notes with a sidebar.</strong> A built-in guide, search, pinning and favorites.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="images/tabs-clipboard-notes.gif" width="760" height="245" loading="lazy" alt="Switching in the notch from the home tab to the clipboard history and then the notes list">
+          <figcaption><strong>Tabs in the notch.</strong> Clipboard history and your notes, one click away.</figcaption>
         </figure>
       </div>
     </div>
@@ -244,8 +294,7 @@ brew install --cask mildly-interesting-notch</pre></div>
       </div>
       <div>
         <a href="https://github.com/Anshrk/Mildly-Interesting-Notch">Source code</a> ·
-        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/releases">Releases</a> ·
-        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/issues">Report a bug</a>
+        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/releases">Releases</a>
       </div>
     </div>
   </div>
