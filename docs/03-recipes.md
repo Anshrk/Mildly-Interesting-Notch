@@ -175,7 +175,7 @@ The visible name is `PRODUCT_NAME` and `INFOPLIST_KEY_CFBundleName` / `CFBundleD
 
 ## Run the tests
 
-There is a unit-test target, `boringNotchTests`, in `boringNotchTests/`. It covers the logic that needs no windows, permissions or helper: window snapping geometry (`WindowActionTests`), the live Markdown styler and code highlighter (`MarkdownStylerTests`, `SyntaxHighlighterTests`), the note model's titles and counts (`FloatingNoteTests`), clipboard history saving (`ClipboardItemTests`), the default save folders (`StoreLocationTests`) the settings defaults that were chosen on purpose (`SettingsDefaultsTests`), the recording engine's audio rules using synthetic buffers (`RecordingAudioTests`) and the screenshot area conversion, PNG encoding, colour text and OCR (`ScreenshotTests`).
+There is a unit-test target, `boringNotchTests`, in `boringNotchTests/`. It covers the logic that needs no windows, permissions or helper: window snapping geometry (`WindowActionTests`), the live Markdown styler and code highlighter (`MarkdownStylerTests`, `SyntaxHighlighterTests`), the note model's titles and counts (`FloatingNoteTests`), clipboard history items and saving (`ClipboardItemTests`) and the clipboard manager on a private pasteboard, so copying and pasting files, text and images never touches your real clipboard (`ClipboardManagerTests`), the default save folders (`StoreLocationTests`) the settings defaults that were chosen on purpose (`SettingsDefaultsTests`), the recording engine's audio rules using synthetic buffers (`RecordingAudioTests`) and the screenshot area conversion, PNG encoding, colour text and OCR (`ScreenshotTests`).
 
 ```bash
 xcodebuild test -scheme boringNotchTests -destination 'platform=macOS'

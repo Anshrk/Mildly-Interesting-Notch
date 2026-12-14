@@ -58,6 +58,14 @@ brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, hi
 >
 > **Alternative: System Settings.** Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to "Mildly Interesting Notch was blocked", and confirm. This can fail for non-admin users, which is why Terminal is recommended.
 
+### Updating
+
+The app never checks for updates itself, because it stays fully offline. To update:
+
+- **Homebrew:** `brew update && brew upgrade --cask mildly-interesting-notch`. `brew outdated --cask` shows whether a newer version exists.
+- **Zip:** download the newest zip from [Releases](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and replace the app in Applications (repeat the first-launch step if macOS asks).
+- **Hear about new versions:** on the repository page choose **Watch → Custom → Releases**, and GitHub will email you when one is published.
+
 ### First launch
 
 The app lives in the notch and the menu bar. It asks for permissions only when you first use a feature that needs one:
@@ -80,8 +88,9 @@ If a feature does nothing, check **System Settings → Privacy & Security** for 
 ### Notch (inherited from Boring Notch)
 - [x] Now Playing live activity: album art, visualizer, playback controls (Apple Music, Spotify, anything that reports Now Playing)
 - [x] Clipboard tab with the 10 most recent copies, click to paste
-- [ ] Copied files (for example from Finder) are kept and pasted back as files, not just their names (built)
+- [ ] Copied files (for example from Finder) are kept and pasted back as real files, not just their names. The app keeps a private copy (up to 50 MB per copy) so pasting still works if the original moved, and says so if it could only copy and not paste (built; a friend reported it working only some of the time, so it is not ticked yet)
 - [x] Shelf: drag files onto the notch, AirDrop
+- [ ] Shelf AirDrop brings the app forward before sharing so the AirDrop sheet can appear (built, not confirmed by hand)
 - [x] Camera mirror tab
 - [x] Calendar and reminders view
 - [x] Volume, brightness and keyboard backlight HUD replacement, battery indicator
@@ -96,19 +105,19 @@ If a feature does nothing, check **System Settings → Privacy & Security** for 
 - [x] Always-on-top panel, ⌥⌘N to toggle, Esc to hide, works across Spaces and full-screen apps
 - [x] One Markdown file per note, autosaved, in `Application Support/boringNotch/Notes/`
 - [x] Settings: enable, hotkey, opacity, font size, monospaced
-- [ ] Live Markdown formatting: headings, bold, italic, strikethrough, inline code, links, quotes, lists (built)
+- [x] Live Markdown formatting: headings, bold, italic, strikethrough, inline code, links, quotes, lists (built)
 - [ ] Clickable checklists (`- [ ]`), list continuation on Return (built)
 - [ ] Fenced code blocks with syntax highlighting (built, single-line, generic keywords)
 - [ ] Search across notes (built)
 - [ ] Pin and favorite notes, favorites filter (built)
 - [ ] Auto-size the window to the note's content, setting off by default (built)
-- [ ] Word, character and reading-time counts (built)
+- [x] Word, character and reading-time counts
 - [ ] Export as `.md`, copy as Markdown, duplicate (built)
-- [ ] Notes tab in the notch: compact list, click to open in the panel (built)
+- [x] Notes tab in the notch: compact list, click to open in the panel
 - [ ] Share via AirDrop, and Export, with an editable file name and extension; default extension is a setting, `md` out of the box (built)
 - [ ] Solid black background that matches the notch, with a button in the notes footer (and a setting) to switch to a see-through frosted one (built)
 - [ ] Collapsible notes sidebar, remembered between launches, ⌘\ (built)
-- [ ] Tutorial note: pinned first note on a fresh install, re-add from the ••• menu (built)
+- [x] Tutorial note: pinned first note on a fresh install, re-add from the ••• menu
 - [ ] Copy as rich text
 - [ ] Click-through when the panel isn't focused
 - [ ] Markdown preview, true multi-line code block highlighting
@@ -144,7 +153,7 @@ Hotkeys only, no icon. Settings → Windows. Off by default.
 Settings → Screenshots. Off by default; needs the Screen Recording permission. Built in slices.
 
 Slice 1, capture:
-- [ ] Capture area (drag, size readout, Esc cancels, Space switches to picking a window) (built)
+- [x] Capture area (drag, size readout, Esc cancels, Space switches to picking a window)
 - [ ] Capture full screen (the screen under the mouse) and capture a window (built)
 - [ ] Retina PNG, copy to clipboard and/or save to a folder you choose (built)
 - [ ] Notch Screenshot tab: after a capture the notch opens to a tab with the capture and buttons for Copy, Save, Pin, Copy Text (OCR), AirDrop and Discard. The tab exists only while a capture is waiting (built)
@@ -166,11 +175,11 @@ Slice 3, Shottr-style utilities (not started):
 ### 5. Screen recording
 Settings → Recording. Off by default; uses the same Screen Recording permission as screenshots.
 - [x] Record an area, a window or the full screen to an MP4 (H.264), at 30 or 60 fps, area confirmed
-- [ ] Shortcuts: ⌃⌥⇧R records an area or window, ⌃⌥⇧G records the full screen; press the shortcut to choose, again to start, and once more to stop (built)
+- [x] Shortcuts: ⌃⌥⇧R records an area or window, ⌃⌥⇧G records the full screen; press the shortcut to choose, again to start, and once more to stop
 - [x] Ready panel in the notch before recording: shows what will be recorded, with Microphone and System audio switches and Start / Cancel (pressing the shortcut again also starts). The notch then closes and stays closed while recording
 - [ ] Recording tab in the notch while recording: live timer, Stop and a live Mic button if you open the notch; after stopping it offers Show in Finder, Open and Done (built)
 - [x] System audio
-- [ ] Microphone as a separate audio track, off by default. Needs macOS 15. Switching it off while recording writes silence instead of leaving a gap, because a gap in the middle of the track made the file writer fail and the recording was lost (fixed, retest needed). The microphone stays in use by macOS until the recording ends, even while muted
+- [x] Microphone as a separate audio track, off by default. Needs macOS 15. Switching it off while recording writes silence instead of leaving a gap, because a gap in the middle of the track made the file writer fail and the recording was lost (fixed; switching it on and off during a recording worked in a hand test). The microphone stays in use by macOS until the recording ends, even while muted
 - [ ] Optional countdown, cursor on/off, choice of output folder (built)
 - [ ] The notch and this app's other windows are left out of the recording (built)
 - [ ] Safe if the app quits: quitting the app finishes the file first (built). Crash safety is NOT working as intended: a file from a recording that was never finished only plays its first few seconds (the rest has no index). The fragment setting does not produce fragments for MP4 here; needs a separate test, for example with a QuickTime .mov
@@ -196,7 +205,9 @@ Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
 
 ### Housekeeping
 - [x] Developer documentation in `docs/`: setup, architecture, recipes for adding things, how each feature works, permissions and signing, releasing, troubleshooting, decisions, learning resources. Keep it in step with the code
-- [x] Published the `v0.1.0` GitHub release and the `homebrew-tap` repository (`scripts/release.sh` produces the zip and the cask file for the next one)
+- [x] Published GitHub releases (`v0.1.0` to `v0.3.1`) and the `homebrew-tap` repository (`scripts/release.sh` produces the zip and the cask file for the next one)
+- [x] Automated tests: a unit-test target with about 100 tests (snapping, notes, Markdown styling, clipboard, recording audio rules, screenshots, mixer rules). Run with `xcodebuild test -scheme boringNotchTests -destination 'platform=macOS'`
+- [x] "Updating" instructions in the README. There is deliberately no in-app update check, to keep the app fully offline
 - [x] Own bundle id (`mildlyinteresting.notch`)
 - [x] README is the single place for the feature list and progress
 - [x] User-visible name is "Mildly Interesting Notch" (app, windows, menus, permission text, About links)
