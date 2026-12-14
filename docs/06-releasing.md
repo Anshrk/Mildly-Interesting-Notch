@@ -59,6 +59,10 @@ How to publish a new version so people can install it from GitHub Releases or Ho
 
 **Never rebuild between steps 5 and 7.** Every build produces a slightly different zip, with a different checksum. The cask must contain the checksum of the zip that was actually uploaded. If you rebuild, upload the new zip and use the new cask together.
 
+## The update check depends on the tag name
+
+The app's update check reads the latest GitHub release's `tag_name` and `html_url`. Keep tags in the form `v0.3.0` (digits and dots, optional leading `v`), and create the release in `Anshrk/Mildly-Interesting-Notch`. A tag like `release-2` or `0.3-beta` is ignored by the app. Make sure `MARKETING_VERSION` in the Xcode project matches the tag, or the app will think it is out of date.
+
 ## Checking it works
 
 These only read; they do not install anything:

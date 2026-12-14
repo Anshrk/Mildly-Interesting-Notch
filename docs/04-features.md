@@ -214,4 +214,4 @@ Not read in detail. Entry points:
 - **Calendar and reminders:** `managers/CalendarManager.swift`, `Providers/CalendarServiceProviding.swift`, `components/Calendar/BoringCalendar.swift`.
 - **Battery:** `managers/BatteryActivityManager.swift` and `components/Live activities/BoringBattery.swift`.
 - **Onboarding, Tips, What's New:** `components/Onboarding/`, `Tips/`, `WhatsNewView.swift`.
-- **Sparkle updater:** present from upstream, disabled by `Info.plist` keys. This app has no network entitlement and is not meant to update itself.
+- **Sparkle updater:** present from upstream, disabled by `Info.plist` keys. Do not turn it back on: this app does not update itself. Instead there is a small opt-in check, `managers/UpdateChecker.swift` (see Settings → About), that only reports a newer version and never downloads or installs anything.

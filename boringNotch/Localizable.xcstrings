@@ -2860,9 +2860,6 @@
         }
       }
     },
-    "Apps that are playing sound show up here." : {
-
-    },
     "Audio" : {
 
     },
@@ -4282,6 +4279,9 @@
           }
         }
       }
+    },
+    "Can't change this app's volume. Allow System Audio Recording in Privacy settings." : {
+
     },
     "Cancel" : {
       "localizations" : {
@@ -15758,6 +15758,9 @@
     "Nothing" : {
 
     },
+    "Nothing is playing right now. Apps show up here when they play sound." : {
+
+    },
     "Nothing was saved." : {
 
     },
@@ -22134,9 +22137,6 @@
           }
         }
       }
-    },
-    "Unavailable. Allow System Audio Recording in Privacy settings." : {
-
     },
     "Uninstall" : {
       "extractionState" : "stale",

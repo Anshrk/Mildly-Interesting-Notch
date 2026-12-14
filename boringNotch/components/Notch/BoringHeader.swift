@@ -13,6 +13,7 @@ struct BoringHeader: View {
     @ObservedObject var batteryModel = BatteryStatusViewModel.shared
     @ObservedObject var coordinator = BoringViewCoordinator.shared
     @StateObject var tvm = ShelfStateViewModel.shared
+    @ObservedObject var updates = UpdateChecker.shared
     var body: some View {
         HStack(spacing: 0) {
             HStack {
@@ -57,6 +58,20 @@ struct BoringHeader: View {
                                     }
                             }
                             .buttonStyle(PlainButtonStyle())
+                        }
+                        if case let .available(version, url) = updates.status {
+                            Button(action: { NSWorkspace.shared.open(url) }) {
+                                Capsule()
+                                    .fill(.black)
+                                    .frame(width: 30, height: 30)
+                                    .overlay {
+                                        Image(systemName: "arrow.up.circle.fill")
+                                            .foregroundColor(.green)
+                                            .imageScale(.medium)
+                                    }
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            .help("Version \(version) is available. Click to see what's new.")
                         }
                         if Defaults[.settingsIconInNotch] {
                             Button(action: {
