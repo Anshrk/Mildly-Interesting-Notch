@@ -78,6 +78,10 @@
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
   .card .ico { font-size: 22px; margin-bottom: 10px; display: block; }
 
+  .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .demos { grid-template-columns: 1fr; } }
+  .demos figure.wide { grid-column: 1 / -1; max-width: 760px; width: 100%; justify-self: center; }
+  .demos img { background: #000; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
   figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
@@ -142,7 +146,7 @@
       <p class="fine">macOS 14 Sonoma or later · A fork of <a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a></p>
 
       <div class="notch-demo">
-        <img src="images/mixer-demo.gif" width="800" height="257" alt="The notch opening to the Volume tab, with separate volume sliders for Brave, Safari and Spotify being dragged">
+        <img src="images/mixer-demo.gif" width="760" height="245" alt="The notch opening to the Volume tab, then separate volume sliders for Brave, Safari and Spotify being dragged">
       </div>
       <p class="caption">Open the notch and switch to the Volume tab: one slider per app that is playing sound.</p>
     </div>
@@ -175,6 +179,35 @@
         <figure>
           <img src="images/notes.png" width="1190" height="388" loading="lazy" alt="The Notes tab in the notch listing a pinned welcome note and a new note">
           <figcaption>Notes live in the notch and open in a floating panel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <h2>Watch it work</h2>
+      <p class="sub">Short clips of the real app. Nothing is mocked up.</p>
+      <div class="demos">
+        <figure>
+          <img src="images/shelf-drag-in.gif" width="760" height="358" loading="lazy" alt="Selecting four files in Finder and dragging them up into the notch, where the shelf shows them">
+          <figcaption><strong>Shelf: drag files in.</strong> Drop files on the notch to park them. (The shelf comes from Boring Notch.)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/shelf-drag-out.gif" width="760" height="358" loading="lazy" alt="Dragging two files out of the notch shelf into a Finder folder">
+          <figcaption><strong>Shelf: drag them back out</strong> into any folder, one at a time.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/notes-typing.gif" width="760" height="364" loading="lazy" alt="Typing a note with a checklist into the floating notes window, with Markdown styled as it is typed">
+          <figcaption><strong>Floating notes.</strong> Markdown is styled as you type, and the characters stay in the file. Sped up.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/notes-welcome.gif" width="640" height="306" loading="lazy" alt="Scrolling the built-in welcome note in the notes window, with a sidebar of notes">
+          <figcaption><strong>Notes with a sidebar.</strong> A built-in guide, search, pinning and favorites.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="images/tabs-clipboard-notes.gif" width="760" height="245" loading="lazy" alt="Switching in the notch from the home tab to the clipboard history and then the notes list">
+          <figcaption><strong>Tabs in the notch.</strong> Clipboard history and your notes, one click away.</figcaption>
         </figure>
       </div>
     </div>

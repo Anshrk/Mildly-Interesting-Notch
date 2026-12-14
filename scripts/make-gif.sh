@@ -9,6 +9,9 @@
 #   --start S         seconds to skip at the start (default 0)
 #   --duration D      seconds to keep (default 10)
 #   --crop WHAT       notch (default: the open notch, centered at the top), none, or W:H:X:Y in pixels
+#   --speed S         play it S times faster (default 1), to cut slow typing or waiting
+#   --blur W:H:X:Y    blur a region (pixels of the original video), applied before cropping; can be repeated.
+#                     Use it to hide a path or name that is visible in the recording
 #   --width N         width of the GIF in pixels (default 800)
 #   --fps N           frames per second (default 12)
 #   --out PATH        where to write it (default site/images/<input name>.gif)
@@ -18,13 +21,15 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg is needed: brew install ffmpeg" >
 [ $# -ge 1 ] || { sed -n '2,16p' "$0"; exit 1; }
 
 input="$1"; shift
-start=0; duration=10; crop=notch; width=800; fps=12; out=""; sheet=0
+start=0; duration=10; crop=notch; width=800; fps=12; out=""; sheet=0; speed=1; blurs=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --sheet) sheet=1 ;;
     --start) start="$2"; shift ;;
     --duration) duration="$2"; shift ;;
     --crop) crop="$2"; shift ;;
+    --speed) speed="$2"; shift ;;
+    --blur) blurs+=("$2"); shift ;;
     --width) width="$2"; shift ;;
     --fps) fps="$2"; shift ;;
     --out) out="$2"; shift ;;
@@ -62,12 +67,20 @@ if [ "$sheet" = 1 ]; then
   exit 0
 fi
 
-filters="${cropfilter}fps=${fps},scale=${width}:-1:flags=lanczos"
+# Build one filter graph: speed, optional blurs, crop, frame rate, size.
+graph="[0:v]setpts=PTS/${speed}"
+n=0
+for region in "${blurs[@]+"${blurs[@]}"}"; do
+  IFS=: read -r bw bh bx by <<<"$region"
+  graph="${graph},split[base${n}][part${n}];[part${n}]crop=${bw}:${bh}:${bx}:${by},boxblur=10:4[blur${n}];[base${n}][blur${n}]overlay=${bx}:${by}"
+  n=$((n + 1))
+done
+graph="${graph},${cropfilter}fps=${fps},scale=${width}:-1:flags=lanczos"
 pal="$(mktemp -t gifpal).png"
 trap 'rm -f "$pal"' EXIT
-ffmpeg -v error -y -ss "$start" -t "$duration" -i "$input" -vf "${filters},palettegen=max_colors=96" "$pal"
+ffmpeg -v error -y -ss "$start" -t "$duration" -i "$input" -filter_complex "${graph},palettegen=max_colors=96" "$pal"
 ffmpeg -v error -y -ss "$start" -t "$duration" -i "$input" -i "$pal" \
-  -filter_complex "[0:v]${filters}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" "$out"
+  -filter_complex "${graph}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" "$out"
 
 bytes=$(wc -c < "$out" | tr -d ' ')
 echo "wrote $out ($(( bytes / 1024 )) KB)"
