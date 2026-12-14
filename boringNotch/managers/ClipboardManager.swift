@@ -21,12 +21,62 @@ struct ClipboardItem: Identifiable, Codable, Equatable {
     var date: Date
     /// The copied files (Finder, and other apps that copy files), as file URL strings, for `.files` items.
     var fileURLs: [String]? = nil
+    /// Folder name (inside the app's own Files folder) holding private copies of the files, once they are made.
+    var storedFolder: String? = nil
 
     /// What the list shows for a `.files` item: the file name, or the first name and how many more.
     var fileSummary: String {
         let names = (fileURLs ?? []).compactMap { URL(string: $0)?.lastPathComponent }.filter { !$0.isEmpty }
         guard let first = names.first else { return "Files" }
         return names.count == 1 ? first : "\(first) and \(names.count - 1) more"
+    }
+}
+
+/// Private copies of copied files. The clipboard history keeps a copy so that pasting still works if the
+/// original moved or was deleted, and so apps that cannot open the original's folder can still read it.
+enum ClipboardFileStore {
+    /// Total size of a file, or of everything inside a folder.
+    static func size(of url: URL) -> Int64 {
+        let fm = FileManager.default
+        var isDirectory: ObjCBool = false
+        guard fm.fileExists(atPath: url.path, isDirectory: &isDirectory) else { return 0 }
+        if !isDirectory.boolValue {
+            let bytes = (try? fm.attributesOfItem(atPath: url.path))?[.size] as? NSNumber
+            return bytes?.int64Value ?? 0
+        }
+        var total: Int64 = 0
+        let keys: [URLResourceKey] = [.fileSizeKey, .isRegularFileKey]
+        if let walker = fm.enumerator(at: url, includingPropertiesForKeys: keys) {
+            for case let file as URL in walker {
+                let values = try? file.resourceValues(forKeys: Set(keys))
+                if values?.isRegularFile == true { total += Int64(values?.fileSize ?? 0) }
+            }
+        }
+        return total
+    }
+
+    /// Copies each item into `folder/<index>/<name>`. Returns false, leaving nothing behind, if the total is
+    /// over `maxBytes`, an item is missing or a copy fails.
+    @discardableResult
+    static func copy(_ urls: [URL], into folder: URL, maxBytes: Int64) -> Bool {
+        let fm = FileManager.default
+        guard !urls.isEmpty, urls.reduce(0, { $0 + size(of: $1) }) <= maxBytes else { return false }
+        do {
+            for (index, url) in urls.enumerated() {
+                let slot = folder.appendingPathComponent(String(index), isDirectory: true)
+                try fm.createDirectory(at: slot, withIntermediateDirectories: true)
+                try fm.copyItem(at: url, to: slot.appendingPathComponent(url.lastPathComponent))
+            }
+            return true
+        } catch {
+            try? fm.removeItem(at: folder)
+            return false
+        }
+    }
+
+    /// Where the copy of the `index`th file of an item lives inside its stored folder.
+    static func storedURL(index: Int, name: String, in folder: URL) -> URL {
+        folder.appendingPathComponent(String(index), isDirectory: true).appendingPathComponent(name)
     }
 }
 
@@ -37,8 +87,12 @@ final class ClipboardManager: ObservableObject {
     @Published private(set) var items: [ClipboardItem] = []
 
     private let maxItems = 10
+    /// Files bigger than this (all files of one copy together) are pasted from where they are, not from a copy.
+    var maxStoredBytes: Int64 = 50 * 1024 * 1024
+    private let filesDirectory: URL
+    private var storing: [Task<Void, Never>] = []
     private let maxTextLength = 20_000
-    private let pasteboard = NSPasteboard.general
+    private let pasteboard: NSPasteboard
     private var lastChangeCount: Int
     private var timer: Timer?
     private var didPromptForAccessibility = false
@@ -57,16 +111,22 @@ final class ClipboardManager: ObservableObject {
         .init("com.agilebits.onepassword"),
     ]
 
-    private init() {
+    private convenience init() {
         let fm = FileManager.default
         let support = (try? fm.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
             ?? fm.temporaryDirectory
-        directory = support.appendingPathComponent("boringNotch/Clipboard", isDirectory: true)
-        try? fm.createDirectory(at: directory, withIntermediateDirectories: true)
+        self.init(pasteboard: .general, directory: support.appendingPathComponent("boringNotch/Clipboard", isDirectory: true))
+    }
+
+    /// The pasteboard and folder can be replaced, so tests never touch the real clipboard or history.
+    init(pasteboard: NSPasteboard, directory: URL) {
+        self.pasteboard = pasteboard
+        self.directory = directory
+        filesDirectory = directory.appendingPathComponent("Files", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         historyURL = directory.appendingPathComponent("history.json")
         encoder.dateEncodingStrategy = .iso8601
         decoder.dateDecodingStrategy = .iso8601
-
         lastChangeCount = pasteboard.changeCount
         load()
     }
@@ -83,7 +143,7 @@ final class ClipboardManager: ObservableObject {
         timer?.tolerance = 0.25
     }
 
-    private func checkPasteboard() {
+    func checkPasteboard() {
         let count = pasteboard.changeCount
         guard count != lastChangeCount else { return }
         lastChangeCount = count
@@ -114,12 +174,47 @@ final class ClipboardManager: ObservableObject {
             existing.date = Date()
             items.insert(existing, at: 0)
         } else {
-            items.insert(
-                ClipboardItem(id: UUID(), kind: .files, text: nil, imageFile: nil, date: Date(), fileURLs: strings),
-                at: 0
-            )
+            let item = ClipboardItem(id: UUID(), kind: .files, text: nil, imageFile: nil, date: Date(), fileURLs: strings)
+            items.insert(item, at: 0)
+            storeCopies(of: item.id, urls: urls)
         }
         trimAndSave()
+    }
+
+    /// Copies the files in the background. Until that finishes, pasting uses the originals.
+    private func storeCopies(of id: UUID, urls: [URL]) {
+        let target = filesDirectory.appendingPathComponent(id.uuidString, isDirectory: true)
+        let limit = maxStoredBytes
+        let task = Task { [weak self] in
+            let copied = await Task.detached(priority: .utility) {
+                ClipboardFileStore.copy(urls, into: target, maxBytes: limit)
+            }.value
+            guard let self else { return }
+            if copied, let index = self.items.firstIndex(where: { $0.id == id }) {
+                self.items[index].storedFolder = id.uuidString
+                self.save()
+            } else {
+                // The item was removed while copying, or there was nothing to keep.
+                try? FileManager.default.removeItem(at: target)
+            }
+        }
+        storing.append(task)
+    }
+
+    /// Waits for background file copies to finish. Used by tests.
+    func finishStoring() async {
+        for task in storing { await task.value }
+        storing.removeAll()
+    }
+
+    /// The files to put on the clipboard: the private copies if they all exist, otherwise the originals.
+    func urlsToPaste(for item: ClipboardItem) -> [URL] {
+        let originals = (item.fileURLs ?? []).compactMap { URL(string: $0) }
+        guard let folderName = item.storedFolder else { return originals }
+        let folder = filesDirectory.appendingPathComponent(folderName, isDirectory: true)
+        let stored = originals.enumerated().map { ClipboardFileStore.storedURL(index: $0.offset, name: $0.element.lastPathComponent, in: folder) }
+        let allThere = !stored.isEmpty && stored.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
+        return allThere ? stored : originals
     }
 
     private func addText(_ text: String) {
@@ -156,7 +251,7 @@ final class ClipboardManager: ObservableObject {
     /// Puts the item back on the clipboard, moves it to the top, then presses ⌘V
     /// in the frontmost app. The notch never takes keyboard focus, so that's the app
     /// the user was working in. Without Accessibility permission the item is still copied.
-    func paste(_ item: ClipboardItem) {
+    func paste(_ item: ClipboardItem, sendKeystroke: Bool = true) {
         pasteboard.clearContents()
         switch item.kind {
         case .text:
@@ -166,7 +261,7 @@ final class ClipboardManager: ObservableObject {
             guard let image = image(for: item) else { return }
             pasteboard.writeObjects([image])
         case .files:
-            let urls = (item.fileURLs ?? []).compactMap { URL(string: $0) }
+            let urls = urlsToPaste(for: item)
             guard !urls.isEmpty else { return }
             // Real file URLs, so the receiving app gets the files, not just their names.
             pasteboard.writeObjects(urls as [NSURL])
@@ -181,26 +276,31 @@ final class ClipboardManager: ObservableObject {
             save()
         }
 
+        guard sendKeystroke else { return }
         Task {
             // Give the notch a moment to close before the keystroke goes out.
             try? await Task.sleep(for: .milliseconds(150))
             let pasted = await XPCHelperClient.shared.postPasteKeystroke()
-            if !pasted && !self.didPromptForAccessibility {
-                // Auto-paste needs Accessibility; show the system prompt once per launch.
-                self.didPromptForAccessibility = true
-                XPCHelperClient.shared.requestAccessibilityAuthorization()
+            if !pasted {
+                // Without Accessibility the item is only copied. Say so, so it does not look like nothing happened.
+                ScreenshotToast.show("Copied. Press ⌘V to paste. Allow Accessibility to paste automatically.")
+                if !self.didPromptForAccessibility {
+                    // Auto-paste needs Accessibility; show the system prompt once per launch.
+                    self.didPromptForAccessibility = true
+                    XPCHelperClient.shared.requestAccessibilityAuthorization()
+                }
             }
         }
     }
 
     func remove(_ item: ClipboardItem) {
         items.removeAll { $0.id == item.id }
-        deleteImageFile(of: item)
+        deleteStoredData(of: item)
         save()
     }
 
     func clear() {
-        items.forEach(deleteImageFile)
+        items.forEach(deleteStoredData)
         items.removeAll()
         save()
     }
@@ -209,14 +309,19 @@ final class ClipboardManager: ObservableObject {
 
     private func trimAndSave() {
         while items.count > maxItems {
-            deleteImageFile(of: items.removeLast())
+            deleteStoredData(of: items.removeLast())
         }
         save()
     }
 
-    private func deleteImageFile(of item: ClipboardItem) {
-        guard let file = item.imageFile else { return }
-        try? FileManager.default.removeItem(at: directory.appendingPathComponent(file))
+    /// Deletes an item's saved image or private file copies.
+    private func deleteStoredData(of item: ClipboardItem) {
+        if let file = item.imageFile {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(file))
+        }
+        if let folder = item.storedFolder {
+            try? FileManager.default.removeItem(at: filesDirectory.appendingPathComponent(folder, isDirectory: true))
+        }
     }
 
     private func save() {

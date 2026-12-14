@@ -72,6 +72,14 @@ final class ClipboardFilesTests: XCTestCase {
                        ["/Users/someone/Desktop/a b.png", "/Users/someone/Desktop/ü.txt"])
     }
 
+    func testTheStoredFolderSurvivesSaving() throws {
+        var item = files(["a.png"])
+        item.storedFolder = "ABC-123"
+        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+        XCTAssertEqual(try decoder.decode(ClipboardItem.self, from: encoder.encode(item)).storedFolder, "ABC-123")
+    }
+
     func testHistorySavedBeforeFilesExistedStillLoads() throws {
         let old = #"[{"id":"6F0C1F6E-0000-4000-8000-000000000001","kind":"text","text":"hi","date":"2026-01-01T00:00:00Z"}]"#
         let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
