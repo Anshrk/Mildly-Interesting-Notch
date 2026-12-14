@@ -10,7 +10,7 @@ import AppKit
 import Combine
 
 struct ClipboardItem: Identifiable, Codable, Equatable {
-    enum Kind: String, Codable { case text, image }
+    enum Kind: String, Codable { case text, image, files }
 
     let id: UUID
     let kind: Kind
@@ -19,6 +19,15 @@ struct ClipboardItem: Identifiable, Codable, Equatable {
     /// File name of the stored PNG, for `.image` items.
     let imageFile: String?
     var date: Date
+    /// The copied files (Finder, and other apps that copy files), as file URL strings, for `.files` items.
+    var fileURLs: [String]? = nil
+
+    /// What the list shows for a `.files` item: the file name, or the first name and how many more.
+    var fileSummary: String {
+        let names = (fileURLs ?? []).compactMap { URL(string: $0)?.lastPathComponent }.filter { !$0.isEmpty }
+        guard let first = names.first else { return "Files" }
+        return names.count == 1 ? first : "\(first) and \(names.count - 1) more"
+    }
 }
 
 @MainActor
@@ -82,14 +91,35 @@ final class ClipboardManager: ObservableObject {
         let types = Set(pasteboard.types ?? [])
         guard types.isDisjoint(with: ignoredTypes) else { return }
 
-        if let string = pasteboard.string(forType: .string) {
+        // Copied files also carry their name as text, so check for files first, or only the name is kept.
+        if types.contains(.fileURL), let urls = fileURLs(on: pasteboard), !urls.isEmpty {
+            addFiles(urls)
+        } else if let string = pasteboard.string(forType: .string) {
             let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else { return }
             addText(String(string.prefix(maxTextLength)))
-        } else if !types.contains(.fileURL), let image = NSImage(pasteboard: pasteboard) {
-            // Copied files (Finder) also carry an icon image; those belong on the Shelf.
+        } else if let image = NSImage(pasteboard: pasteboard) {
             addImage(image)
         }
+    }
+
+    private func fileURLs(on pasteboard: NSPasteboard) -> [URL]? {
+        pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]
+    }
+
+    private func addFiles(_ urls: [URL]) {
+        let strings = urls.map(\.absoluteString)
+        if let index = items.firstIndex(where: { $0.kind == .files && $0.fileURLs == strings }) {
+            var existing = items.remove(at: index)
+            existing.date = Date()
+            items.insert(existing, at: 0)
+        } else {
+            items.insert(
+                ClipboardItem(id: UUID(), kind: .files, text: nil, imageFile: nil, date: Date(), fileURLs: strings),
+                at: 0
+            )
+        }
+        trimAndSave()
     }
 
     private func addText(_ text: String) {
@@ -135,6 +165,11 @@ final class ClipboardManager: ObservableObject {
         case .image:
             guard let image = image(for: item) else { return }
             pasteboard.writeObjects([image])
+        case .files:
+            let urls = (item.fileURLs ?? []).compactMap { URL(string: $0) }
+            guard !urls.isEmpty else { return }
+            // Real file URLs, so the receiving app gets the files, not just their names.
+            pasteboard.writeObjects(urls as [NSURL])
         }
         // Our own write shouldn't be recorded as a new copy.
         lastChangeCount = pasteboard.changeCount

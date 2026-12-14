@@ -113,6 +113,18 @@ private struct ClipboardRow: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
+        case .files:
+            HStack(spacing: 8) {
+                Image(nsImage: fileIcon)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 20, height: 20)
+                Text(item.fileSummary)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
         case .image:
             HStack(spacing: 8) {
                 if let image = ClipboardManager.shared.image(for: item) {
@@ -131,6 +143,13 @@ private struct ClipboardRow: View {
                     .foregroundStyle(.white)
             }
         }
+    }
+
+    private var fileIcon: NSImage {
+        if let first = item.fileURLs?.first, let url = URL(string: first) {
+            return NSWorkspace.shared.icon(forFile: url.path)
+        }
+        return NSImage(systemSymbolName: "doc", accessibilityDescription: nil) ?? NSImage()
     }
 
     private func singleLine(_ text: String) -> String {
