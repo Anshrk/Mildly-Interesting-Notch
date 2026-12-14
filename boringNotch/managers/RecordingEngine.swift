@@ -353,7 +353,7 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
 
     /// Audio buffers should follow each other exactly. If one starts a little early or late (timestamp
     /// jitter), it is moved to the exact place; an overlap that is too big to be jitter is dropped.
-    private func continuousAudio(_ buffer: CMSampleBuffer, next: inout CMTime, label: String) -> CMSampleBuffer? {
+    func continuousAudio(_ buffer: CMSampleBuffer, next: inout CMTime, label: String) -> CMSampleBuffer? {
         let start = CMSampleBufferGetPresentationTimeStamp(buffer)
         let duration = CMSampleBufferGetDuration(buffer)
         guard duration.isValid, duration.isNumeric else { return buffer }
@@ -364,12 +364,11 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
         }
         let delta = (start - next).seconds  // negative: overlaps the previous buffer
         if abs(delta) < 0.03 {
-            var timing = CMSampleTimingInfo(duration: duration, presentationTimeStamp: next, decodeTimeStamp: .invalid)
             var retimed: CMSampleBuffer?
-            if abs(delta) > 0.0001,
+            if abs(delta) > 0.0001, let timing = Self.shiftedTiming(of: buffer, to: next),
                CMSampleBufferCreateCopyWithNewTiming(
                    allocator: kCFAllocatorDefault, sampleBuffer: buffer,
-                   sampleTimingEntryCount: 1, sampleTimingArray: &timing, sampleBufferOut: &retimed
+                   sampleTimingEntryCount: timing.count, sampleTimingArray: timing, sampleBufferOut: &retimed
                ) == noErr, let retimed {
                 audioFixed += 1
                 next = next + duration
@@ -389,8 +388,26 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
         return buffer
     }
 
+    /// The buffer's own timing entries, moved so the first one starts at `start`. Each entry's duration
+    /// is the length of one sample (not the whole buffer), so it is kept as it is.
+    static func shiftedTiming(of buffer: CMSampleBuffer, to start: CMTime) -> [CMSampleTimingInfo]? {
+        var count = 0
+        guard CMSampleBufferGetSampleTimingInfoArray(buffer, entryCount: 0, arrayToFill: nil, entriesNeededOut: &count) == noErr,
+              count > 0
+        else { return nil }
+        var timing = [CMSampleTimingInfo](repeating: CMSampleTimingInfo(), count: count)
+        guard CMSampleBufferGetSampleTimingInfoArray(buffer, entryCount: count, arrayToFill: &timing, entriesNeededOut: &count) == noErr
+        else { return nil }
+        let shift = start - timing[0].presentationTimeStamp
+        for i in timing.indices {
+            timing[i].presentationTimeStamp = timing[i].presentationTimeStamp + shift
+            if timing[i].decodeTimeStamp.isValid { timing[i].decodeTimeStamp = timing[i].decodeTimeStamp + shift }
+        }
+        return timing
+    }
+
     /// Overwrites the audio in a sample buffer with zeros (digital silence), keeping its length and timing.
-    private static func silence(_ sampleBuffer: CMSampleBuffer) {
+    static func silence(_ sampleBuffer: CMSampleBuffer) {
         guard let block = CMSampleBufferGetDataBuffer(sampleBuffer) else { return }
         let length = CMBlockBufferGetDataLength(block)
         guard length > 0 else { return }
@@ -404,7 +421,7 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
     }
 
     /// Only frames with new content are written; ScreenCaptureKit also reports idle and blank frames.
-    private static func isCompleteFrame(_ sampleBuffer: CMSampleBuffer) -> Bool {
+    static func isCompleteFrame(_ sampleBuffer: CMSampleBuffer) -> Bool {
         guard let attachments = CMSampleBufferGetSampleAttachmentsArray(sampleBuffer, createIfNecessary: false)
                 as? [[SCStreamFrameInfo: Any]],
               let raw = attachments.first?[.status] as? Int,

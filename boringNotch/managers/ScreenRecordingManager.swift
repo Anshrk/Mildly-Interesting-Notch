@@ -373,6 +373,12 @@ final class ScreenRecordingManager: ObservableObject {
 
     // MARK: - Building the capture
 
+    /// A pixel size the H.264 encoder accepts: rounded, at least 2 and even.
+    static func evenDimension(_ value: CGFloat) -> Int {
+        let rounded = max(2, Int(value.rounded()))
+        return rounded - rounded % 2
+    }
+
     private func makeConfig(
         target: Target, destination: RecordingStore.Destination, microphoneTrack: Bool, microphoneOn: Bool
     ) async throws -> RecordingEngine.Config {
@@ -381,10 +387,7 @@ final class ScreenRecordingManager: ObservableObject {
         let ownApps = content.applications.filter { $0.bundleIdentifier == Bundle.main.bundleIdentifier }
         let fps = Defaults[.recordingFPS]
 
-        func even(_ value: CGFloat) -> Int {
-            let rounded = max(2, Int(value.rounded()))
-            return rounded - rounded % 2
-        }
+        let even = Self.evenDimension
         func display(for screen: NSScreen) throws -> SCDisplay {
             let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber
             guard let found = content.displays.first(where: { $0.displayID == number?.uint32Value }) else {
@@ -407,10 +410,7 @@ final class ScreenRecordingManager: ObservableObject {
         case .area(let rect, let screen):
             let scale = screen.backingScaleFactor
             filter = SCContentFilter(display: try display(for: screen), excludingApplications: ownApps, exceptingWindows: [])
-            sourceRect = CGRect(
-                x: rect.minX - screen.frame.minX, y: screen.frame.maxY - rect.maxY,
-                width: rect.width, height: rect.height
-            )
+            sourceRect = ScreenshotManager.displayRect(for: rect, onScreenFrame: screen.frame)
             width = even(rect.width * scale)
             height = even(rect.height * scale)
         case .window(let id):

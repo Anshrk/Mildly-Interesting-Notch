@@ -155,11 +155,7 @@ final class ScreenshotManager {
         let scale = screen.backingScaleFactor
         let configuration = SCStreamConfiguration()
         // sourceRect is in points, relative to the display, with the origin at its top-left.
-        configuration.sourceRect = CGRect(
-            x: rect.minX - screen.frame.minX,
-            y: screen.frame.maxY - rect.maxY,
-            width: rect.width, height: rect.height
-        )
+        configuration.sourceRect = Self.displayRect(for: rect, onScreenFrame: screen.frame)
         configuration.width = Int((rect.width * scale).rounded())
         configuration.height = Int((rect.height * scale).rounded())
         configuration.showsCursor = includeCursor
@@ -228,7 +224,13 @@ final class ScreenshotManager {
         }
     }
 
-    private static func pngData(_ image: CGImage, scale: CGFloat) -> Data? {
+    /// Converts a rectangle in screen coordinates (origin at the bottom-left of the main display) to
+    /// points relative to one display's top-left, which is what ScreenCaptureKit's sourceRect expects.
+    static func displayRect(for rect: CGRect, onScreenFrame frame: CGRect) -> CGRect {
+        CGRect(x: rect.minX - frame.minX, y: frame.maxY - rect.maxY, width: rect.width, height: rect.height)
+    }
+
+    static func pngData(_ image: CGImage, scale: CGFloat) -> Data? {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
             screenshotLog.error("could not create a PNG encoder")
@@ -291,18 +293,18 @@ final class ScreenshotManager {
         sampler.show { [weak self] color in
             self?.sampler = nil
             guard let color = color?.usingColorSpace(.sRGB) else { return }
-            let text = Self.format(color)
+            let text = Self.format(color, asRGB: Defaults[.screenshotColorFormat] == "rgb")
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
             ScreenshotToast.show("Copied \(text)", swatch: color)
         }
     }
 
-    private static func format(_ color: NSColor) -> String {
+    static func format(_ color: NSColor, asRGB: Bool) -> String {
         let r = Int((color.redComponent * 255).rounded())
         let g = Int((color.greenComponent * 255).rounded())
         let b = Int((color.blueComponent * 255).rounded())
-        return Defaults[.screenshotColorFormat] == "rgb"
+        return asRGB
             ? "rgb(\(r), \(g), \(b))"
             : String(format: "#%02X%02X%02X", r, g, b)
     }
