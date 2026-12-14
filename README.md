@@ -160,11 +160,11 @@ Slice 1, capture:
 - [x] Capture area (drag, size readout, Esc cancels, Space switches to picking a window)
 - [ ] Capture full screen (the screen under the mouse) and capture a window (built)
 - [ ] Retina PNG, copy to clipboard and/or save to a folder you choose (built)
-- [ ] Notch Screenshot tab: after a capture the notch opens to a tab with the capture and buttons for Copy, Save, Pin, Copy Text (OCR), AirDrop and Discard. The tab exists only while a capture is waiting (built)
+- [x] Notch Screenshot tab: after a capture the notch opens to a tab with the capture and buttons for Copy, Save, Pin, Copy Text (OCR), AirDrop and Discard. The tab exists only while a capture is waiting
 - [ ] Nothing is copied or saved until you click it in the notch tab. Automatic copy and automatic save are optional settings, both off by default. Choose where the actions show: notch tab, corner thumbnail, or nothing (built)
 - [ ] Corner thumbnail alternative: copy, pin to screen, show in Finder (built)
 - [ ] Pin to screen: a screenshot as a floating always-on-top window (built)
-- [ ] OCR: select an area and the recognized text is copied (Vision) (built)
+- [x] OCR: select an area and the recognized text is copied (Vision)
 - [ ] Color picker: copies hex or RGB (built)
 - [ ] Every shortcut configurable; hotkeys are released while the feature is off (built). Defaults: area ⌘⇧2, full screen ⌘⇧1, copy text ⌃⌥⌘O, window ⌃⌥⇧W, color picker ⌃⌥⇧C
 
@@ -181,11 +181,11 @@ Settings → Recording. Off by default; uses the same Screen Recording permissio
 - [x] Record an area, a window or the full screen to an MP4 (H.264), at 30 or 60 fps, area confirmed
 - [x] Shortcuts: ⌃⌥⇧R records an area or window, ⌃⌥⇧G records the full screen; press the shortcut to choose, again to start, and once more to stop
 - [x] Ready panel in the notch before recording: shows what will be recorded, with Microphone and System audio switches and Start / Cancel (pressing the shortcut again also starts). The notch then closes and stays closed while recording
-- [ ] Recording tab in the notch while recording: live timer, Stop and a live Mic button if you open the notch; after stopping it offers Show in Finder, Open and Done (built)
+- [x] Recording tab in the notch while recording: live timer, Stop and a live Mic button if you open the notch; after stopping it offers Show in Finder, Open and Done
 - [x] System audio
 - [x] Microphone as a separate audio track, off by default. Needs macOS 15. Switching it off while recording writes silence instead of leaving a gap, because a gap in the middle of the track made the file writer fail and the recording was lost (fixed; switching it on and off during a recording worked in a hand test). The microphone stays in use by macOS until the recording ends, even while muted
 - [ ] Optional countdown, cursor on/off, choice of output folder (built)
-- [ ] The notch and this app's other windows are left out of the recording (built)
+- [x] The notch and this app's other windows are left out of the recording
 - [ ] Safe if the app quits: quitting the app finishes the file first (built). Crash safety is NOT working as intended: a file from a recording that was never finished only plays its first few seconds (the rest has no index). The fragment setting does not produce fragments for MP4 here; needs a separate test, for example with a QuickTime .mov
 - [ ] If the file writer fails mid-recording, recording stops and the part already written is kept (it used to be deleted). Samples with bad timestamps are skipped, and the full error is logged (built, not yet confirmed to fix the failure seen at 21:24)
 - [ ] Recording indicator in the closed notch
