@@ -1,7 +1,7 @@
 # Mildly Interesting Notch
 
 **Screen recording, per-app volume, window snapping, screenshots and notes, all inside the MacBook notch.**
-Free, open source (GPL-3.0). Offline by default: the only network use is an optional update check that is off until you turn it on.
+Free, open source (GPL-3.0), fully offline.
 
 ![Per-app volume mixer in the notch](docs/images/mixer-demo.gif)
 
@@ -17,7 +17,7 @@ Free, open source (GPL-3.0). Offline by default: the only network use is an opti
 - **Screenshots**: area, window, full screen, OCR and color picker; choose copy, save, pin or AirDrop afterwards.
 - **Floating Markdown notes** on a hotkey.
 
-It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No accounts, no analytics, nothing runs in the background that talks to the internet. The one exception is an optional update check in Settings → About, off by default. macOS 14 Sonoma or later.
+It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
 
 ## Install
 
@@ -58,12 +58,6 @@ brew uninstall --cask --zap mildly-interesting-notch    # also deletes notes, hi
 >
 > **Alternative: System Settings.** Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to "Mildly Interesting Notch was blocked", and confirm. This can fail for non-admin users, which is why Terminal is recommended.
 
-### Updating
-
-- **Homebrew:** `brew update && brew upgrade --cask mildly-interesting-notch`
-- **Zip:** download the newest zip from [Releases](https://github.com/Anshrk/Mildly-Interesting-Notch/releases) and replace the app in Applications (repeat the first-launch step if macOS asks).
-- **Know when there is one:** turn on **Settings → About → Check for updates automatically**. The app then asks GitHub once a day for the latest version number. GitHub sees your IP address, as with any web request; nothing else is sent. If a newer version exists, a green arrow appears in the notch and the About page shows the Homebrew command. It never downloads or installs anything. You can also press **Check now** without turning the switch on. Without it, use GitHub's **Watch → Custom → Releases** or `brew outdated`.
-
 ### First launch
 
 The app lives in the notch and the menu bar. It asks for permissions only when you first use a feature that needs one:
@@ -92,8 +86,7 @@ If a feature does nothing, check **System Settings → Privacy & Security** for 
 - [x] Calendar and reminders view
 - [x] Volume, brightness and keyboard backlight HUD replacement, battery indicator
 - [x] Swipe gestures, customizable shortcuts, per-display sizing
-- [x] Offline by default: no analytics, no accounts, Sparkle's updater stays disabled
-- [ ] Optional update check (Settings → About), off by default: asks GitHub for the latest version number, shows an arrow in the notch and the Homebrew command when a newer one exists, never downloads or installs anything (built)
+- [x] Offline build: no update checks, no network entitlements
 
 ### Camera
 - [ ] Camera tab: flip (mirror on/off, remembered), take photo, switch camera when more than one is connected (built)
@@ -240,7 +233,7 @@ Rules for adding a feature, so the project stays maintainable:
 - **New files must be added to the Xcode project.** The main folder is a normal group, not a synced one, so a file on disk isn't built until it's registered in `project.pbxproj`.
 - **Every feature has an on/off toggle** and does nothing while off: no polling, no event taps, no windows.
 - **Missing permissions fail gracefully:** a clear message and a link to the right System Settings pane, never a crash or silent failure.
-- **Privacy and offline:** user content (clipboard, notes, screenshots) stays local and concealed pasteboard types are never stored. The only network call is the opt-in update check (`UpdateChecker`, off by default); don't add others without updating this line and `docs/08-decisions.md`.
+- **Privacy and offline:** user content (clipboard, notes, screenshots) stays local and concealed pasteboard types are never stored. The app has no network entitlement, so don't add network calls.
 - **App Sandbox stays on.** Anything that needs to control other apps (Accessibility: window moves, paste keystrokes) goes through the unsandboxed XPC helper (`BoringNotchXPCHelper`). The protocol exists as two copies, `BoringNotchXPCHelper/BoringNotchXPCHelperProtocol.swift` and `boringNotch/XPCHelperClient/BoringNotchXPCHelperProtocol.swift`; keep them identical when adding methods.
 - **Permissions in use or planned:** Accessibility, granted to the helper (paste, window control), Screen Recording (screenshots, recording), audio capture (mixer), Microphone (recording).
 - **Done means:** builds with no new warnings, has a Settings toggle, doesn't regress the notch (music, shelf, HUD, calendar, camera, gestures), this README updated, and a commit that says what changed and why.

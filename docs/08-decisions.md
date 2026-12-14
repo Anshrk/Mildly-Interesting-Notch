@@ -66,13 +66,9 @@ Why things are the way they are. Read this before "fixing" something that looks 
 
 **Why:** there is no public per-app volume. Without the lookup, Safari's sound is not attributable to Safari. The function is what Activity Monitor uses. **Risk:** Apple could remove it; the code falls back to bundle-id matching, which loses Safari.
 
-## Offline by default, with one opt-in update check, and no Sparkle
+## No network access, and no Sparkle
 
-**Decision:** the app was fully offline. It now has the `network.client` entitlement for a single purpose: an optional "newer version available" check (Settings → About), **off by default**. It asks `api.github.com` for the latest release, compares version numbers, and only ever shows a notice and the Homebrew command. Only a plain `vX.Y.Z` tag and a link into this repository are accepted from the answer. The updater (Sparkle, from upstream) is in the project but disabled, and it stays that way.
-
-**Why:** people who install through Homebrew or a zip otherwise never learn there is a newer version. A self-installing updater (Sparkle) needs signing keys, notarization to be pleasant, and a hosted feed, so it is not worth it here. A passive notice gives most of the benefit.
-
-**Cost:** the README can no longer say "no network entitlement". It says "offline by default". If the switch is never turned on, the app makes no requests.
+**Decision:** the app has no network entitlement. The updater (Sparkle, from upstream) is in the project but disabled.
 
 **Why:** a private, offline tool. An optional "upload a note to a paste site" feature was added and then **removed** (the upload failed, and AirDrop covers sharing). **To do something with a network later:** add `com.apple.security.network.client` deliberately and update the README's claim.
 

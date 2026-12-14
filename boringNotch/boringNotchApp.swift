@@ -315,9 +315,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
 
-        // Does nothing unless the opt-in update check is switched on in Settings.
-        UpdateChecker.shared.start()
-
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(screenConfigurationDidChange),

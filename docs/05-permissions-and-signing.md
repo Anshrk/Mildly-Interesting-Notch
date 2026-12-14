@@ -50,7 +50,7 @@ The main app is sandboxed. `boringNotch/boringNotch.entitlements` is the list of
 | `automation.apple-events` and `temporary-exception.apple-events` | Controlling Spotify (`com.spotify.client`) and Apple Music (`com.apple.Music`) |
 | `temporary-exception.mach-lookup.global-name` | Inherited from upstream: two entries (`<bundle id>-spks`, `<bundle id>-spki`) that Sparkle's sandboxed updater needs. Unused here because the updater is disabled. |
 
-`com.apple.security.network.client` is present for **one** reason: the opt-in update check (`UpdateChecker`), which asks GitHub's public releases API for the latest version number. It is off by default and only ever sends a plain request (GitHub sees the IP address). Do not add network features beyond that without updating the README's offline wording, and do not turn Sparkle (the updater) back on.
+There is **no network entitlement**. The app is offline by design. Do not add one, and do not turn Sparkle (the updater) back on.
 
 The helper's entitlements file sets `app-sandbox` to **false**. That is the whole reason it exists.
 

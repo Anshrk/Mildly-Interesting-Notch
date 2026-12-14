@@ -211,12 +211,6 @@ extension Defaults.Keys {
     // Option key modifier behaviour for media keys
     static let optionKeyAction = Key<OptionKeyAction>("optionKeyAction", default: OptionKeyAction.openSettings)
     
-    // MARK: Updates (opt-in, off by default)
-    static let updateCheckEnabled = Key<Bool>("updateCheckEnabled", default: false)
-    static let updateLastChecked = Key<Double>("updateLastChecked", default: 0)
-    static let updateAvailableVersion = Key<String>("updateAvailableVersion", default: "")
-    static let updateAvailableURL = Key<String>("updateAvailableURL", default: "")
-
     // MARK: Shelf
     static let boringShelf = Key<Bool>("boringShelf", default: true)
     static let openShelfByDefault = Key<Bool>("openShelfByDefault", default: true)

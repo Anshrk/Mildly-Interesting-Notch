@@ -844,8 +844,6 @@ func lighterColor(from nsColor: NSColor, amount: CGFloat = 0.14) -> Color {
 
 struct About: View {
     @State private var showBuildNumber: Bool = false
-    @ObservedObject private var updates = UpdateChecker.shared
-    @Default(.updateCheckEnabled) private var updateCheckEnabled
     let updaterController: SPUStandardUpdaterController
     @Environment(\.openWindow) var openWindow
     var body: some View {
@@ -875,42 +873,6 @@ struct About: View {
                     }
                 } header: {
                     Text("Version info")
-                }
-
-                Section {
-                    Toggle("Check for updates automatically", isOn: $updateCheckEnabled)
-                        .onChange(of: updateCheckEnabled) { _, enabled in updates.enabledChanged(to: enabled) }
-                    Text("Off by default, so the app stays offline. When on, it asks GitHub once a day for the latest version number. GitHub sees your IP address, as with any web request. Nothing else is sent, and nothing is downloaded or installed for you.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    HStack {
-                        Button("Check now") { Task { await updates.check() } }
-                            .disabled(updates.status == .checking)
-                        Spacer()
-                        updateStatusText
-                    }
-                    if case let .available(version, url) = updates.status {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Label("Version \(version) is available", systemImage: "arrow.up.circle.fill")
-                                .foregroundStyle(.green)
-                            Button("See what's new") { NSWorkspace.shared.open(url) }
-                            Text("Update with Homebrew:").font(.caption).foregroundStyle(.secondary)
-                            HStack {
-                                Text(UpdateChecker.brewCommand)
-                                    .font(.system(.caption, design: .monospaced))
-                                    .textSelection(.enabled)
-                                Spacer()
-                                Button("Copy") {
-                                    NSPasteboard.general.clearContents()
-                                    NSPasteboard.general.setString(UpdateChecker.brewCommand, forType: .string)
-                                }
-                            }
-                            Text("Or download the zip from the release page and replace the app in Applications.")
-                                .font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                } header: {
-                    Text("Updates")
                 }
 
                 HStack(spacing: 30) {
@@ -945,19 +907,6 @@ struct About: View {
             .frame(maxWidth: .infinity, alignment: .center)
         }
         .navigationTitle("About")
-    }
-}
-
-extension About {
-    @ViewBuilder
-    fileprivate var updateStatusText: some View {
-        switch updates.status {
-        case .idle: EmptyView()
-        case .checking: Text("Checking…").foregroundStyle(.secondary)
-        case .upToDate: Text("You're up to date").foregroundStyle(.secondary)
-        case .available: EmptyView()
-        case .failed(let message): Text(message).foregroundStyle(.orange)
-        }
     }
 }
 
