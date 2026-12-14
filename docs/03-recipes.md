@@ -184,3 +184,15 @@ xcodebuild test -scheme boringNotchTests -destination 'platform=macOS'
 Or in Xcode, pick the `boringNotchTests` scheme and press ⌘U. The tests run inside the app (it launches briefly), so they do not need any special permission.
 
 Not covered, because they need real hardware or macOS permissions: recording, screenshots, the volume mixer, camera and the XPC helper. Check those by hand and tick them off in the README. To add a test file, put it in `boringNotchTests/` and register it in the Xcode project (see the note on new files above), then use `@testable import Mildly_Interesting_Notch`.
+
+## Make a demo GIF
+
+For the website (`site/`) and the README. Record the screen with ⌘⇧5, then:
+
+```bash
+scripts/make-gif.sh "Screen Recording ....mov" --sheet                       # look at the video first
+scripts/make-gif.sh "Screen Recording ....mov" --start 2 --duration 8 \
+    --out site/images/recording.gif                                          # crop to the notch and convert
+```
+
+`--sheet` writes a picture with one frame every 2 seconds, so you can choose where to start and how long to keep. `--crop notch` (the default) cuts out the open notch at the top centre; use `--crop none` for the whole screen (window snapping) or `--crop W:H:X:Y` for a region in pixels. Keep GIFs under about 1 MB: use `--width 640`, `--fps 10` or a shorter `--duration`. Needs `ffmpeg` (`brew install ffmpeg`). Look at every frame for anything personal before you publish a GIF.
