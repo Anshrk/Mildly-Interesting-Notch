@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mildly Interesting Notch: utilities in your MacBook notch</title>
+<meta name="description" content="Screen recording, per-app volume, window snapping, screenshots and notes inside the MacBook notch. Free, open source and offline.">
+<meta property="og:title" content="Mildly Interesting Notch">
+<meta property="og:description" content="Screen recording, per-app volume, window snapping, screenshots and notes inside the MacBook notch. Free, open source and offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anshrk.github.io/Mildly-Interesting-Notch/">
+<meta property="og:image" content="https://anshrk.github.io/Mildly-Interesting-Notch/images/screenshot-tab.png">
+<meta name="theme-color" content="#000000">
+<style>
+  :root {
+    --bg: #07080a;
+    --panel: #111317;
+    --panel-2: #181b21;
+    --line: #262a32;
+    --text: #eceef2;
+    --muted: #a3a9b5;
+    --accent: #7cc4ff;
+    --accent-ink: #04121f;
+    --good: #6fdc9b;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: #b4dcff; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(7,8,10,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav a.hide-sm { display: none; } }
+
+  .hero { padding: 76px 0 30px; text-align: center; }
+  .pill { display: inline-block; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 5px 14px; font-size: 14px; }
+  h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.06; letter-spacing: -.035em; margin: 20px auto 16px; max-width: 16ch; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 40em; margin: 0 auto; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 30px 0 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--panel-2); font-size: 16px; }
+  .btn:hover { background: #20242c; color: var(--text); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { background: #a6d8ff; color: var(--accent-ink); }
+  .fine { color: var(--muted); font-size: 14px; }
+
+  .notch-demo { margin: 40px auto 0; max-width: 820px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #14171c, #0b0c0f); border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(124,196,255,.18); }
+  .notch-demo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .caption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  section { padding: 70px 0 10px; }
+  h2 { font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.025em; line-height: 1.15; margin: 0 0 12px; }
+  .sub { color: var(--muted); max-width: 44em; margin: 0 0 30px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .card .ico { font-size: 22px; margin-bottom: 10px; display: block; }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 10px; background: #000; }
+  figcaption { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+  .install { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .install h3 { margin: 0 0 4px; }
+  .code { position: relative; background: #05060808; background: #050608; border: 1px solid var(--line); border-radius: 12px; padding: 16px 70px 16px 16px; margin: 12px 0; overflow-x: auto; }
+  .code pre { margin: 0; font: 14.5px/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: #d9e4f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy { position: absolute; top: 10px; right: 10px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  .copy:hover { background: #242933; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two > * { min-width: 0; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  ol.steps li { margin: 6px 0; }
+  .note { border-left: 3px solid var(--accent); background: #0c1219; padding: 12px 16px; border-radius: 0 10px 10px 0; color: #c9d3e0; font-size: 15.5px; margin-top: 16px; }
+
+  table { width: 100%; min-width: 600px; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: var(--panel-2); font-size: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  td.app { white-space: nowrap; font-weight: 600; }
+  .tablewrap { overflow-x: auto; border-radius: var(--radius); }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { color: var(--muted); margin: 0 0 14px; }
+
+  footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 34px 0 60px; color: var(--muted); font-size: 14.5px; }
+  footer .row { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
+  .tag { color: var(--good); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Mildly Interesting Notch</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#compare">How it differs</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Anshrk/Mildly-Interesting-Notch">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <span class="pill">Free · Open source · Works offline</span>
+      <h1>The MacBook notch, made useful.</h1>
+      <p class="lead">Screen recording, per-app volume, window snapping, screenshots and notes, all in the space around your notch. One small app instead of five.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Install with Homebrew</a>
+        <a class="btn" href="https://github.com/Anshrk/Mildly-Interesting-Notch/releases/latest">Download the zip</a>
+      </div>
+      <p class="fine">macOS 14 Sonoma or later · A fork of <a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a></p>
+
+      <div class="notch-demo">
+        <img src="images/mixer-demo.gif" width="800" height="257" alt="The notch opening to the Volume tab, with separate volume sliders for Brave, Safari and Spotify being dragged">
+      </div>
+      <p class="caption">Open the notch and switch to the Volume tab: one slider per app that is playing sound.</p>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <p class="sub">Each tool is a small, local version of something you may already run separately. Every feature has its own on/off switch and does nothing while it is off.</p>
+      <div class="grid">
+        <div class="card"><span class="ico" aria-hidden="true">🎬</span><h3>Screen recording</h3><p>Record an area, a window or the whole screen to MP4, with system audio and an optional microphone track. A panel in the notch lets you choose first, then the notch gets out of the way.</p></div>
+        <div class="card"><span class="ico" aria-hidden="true">🔊</span><h3>Per-app volume</h3><p>A slider and mute for every app that is playing, browsers included, plus system volume and output device switching.</p></div>
+        <div class="card"><span class="ico" aria-hidden="true">🪟</span><h3>Window snapping</h3><p>Halves, quarters, thirds, maximize, center, resize and move between displays. Rectangle's default shortcuts, all configurable, with an adjustable gap.</p></div>
+        <div class="card"><span class="ico" aria-hidden="true">📸</span><h3>Screenshots</h3><p>Area, window or full screen, plus text recognition and a color picker. Afterwards a tab opens in the notch: copy, save, pin to screen, copy text or AirDrop. Nothing is copied or saved until you choose.</p></div>
+        <div class="card"><span class="ico" aria-hidden="true">📝</span><h3>Floating notes</h3><p>A Markdown scratchpad on a hotkey, styled as you type, with search, pinning and export, and a Notes tab in the notch.</p></div>
+        <div class="card"><span class="ico" aria-hidden="true">📋</span><h3>Clipboard history</h3><p>The last ten things you copied, text, images and files. Click one to paste it into the app you were using.</p></div>
+      </div>
+      <p class="sub" style="margin-top:18px">Also from Boring Notch: Now Playing controls, a file shelf with AirDrop, calendar, camera mirror, battery and HUD replacements.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>See it</h2>
+      <div class="shots">
+        <figure>
+          <img src="images/screenshot-tab.png" width="1262" height="388" loading="lazy" alt="The notch showing a captured screenshot with buttons for Copy, Save, Pin, Copy Text, AirDrop and Discard">
+          <figcaption>After a screenshot, the notch asks what to do with it.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/notes.png" width="1190" height="388" loading="lazy" alt="The Notes tab in the notch listing a pinned welcome note and a new note">
+          <figcaption>Notes live in the notch and open in a floating panel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>How it differs</h2>
+      <p class="sub">It puts a smaller version of several tools in one place. It is not a full replacement for any of them, and I'd rather say so plainly.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>If you use…</th><th>This gives you</th><th>The other app still does better</th></tr></thead>
+          <tbody>
+            <tr><td class="app">Rectangle</td><td>Snapping with the same default shortcuts, inside the notch app</td><td>More actions, drag-to-edge snapping and years of testing. Mine is untested across multiple monitors.</td></tr>
+            <tr><td class="app">Shottr</td><td>Area, window and full-screen capture, OCR, color picker, and a "what now?" tab in the notch</td><td>An annotation editor, scrolling capture and more. There is no editor here yet.</td></tr>
+            <tr><td class="app">SoundSource</td><td>Per-app volume sliders and output switching</td><td>Per-app equalizers, effects and finer routing.</td></tr>
+            <tr><td class="app">Boring Notch</td><td>Everything it does, plus the tools above</td><td>It is the original, with a bigger community.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <p class="sub">Requires macOS 14 Sonoma or later. Per-app volume needs 14.2, and the recording microphone needs macOS 15.</p>
+      <div class="two">
+        <div class="install">
+          <h3>Homebrew</h3>
+          <div class="code"><button class="copy" data-copy="brew tap Anshrk/tap&#10;brew trust Anshrk/tap&#10;brew install --cask mildly-interesting-notch" aria-label="Copy the install commands">Copy</button><pre>brew tap Anshrk/tap
+brew trust Anshrk/tap
+brew install --cask mildly-interesting-notch</pre></div>
+          <p class="fine">Homebrew also clears macOS's first-launch warning for you. To update later:</p>
+          <div class="code"><button class="copy" data-copy="brew update &amp;&amp; brew upgrade --cask mildly-interesting-notch" aria-label="Copy the update command">Copy</button><pre>brew update &amp;&amp; brew upgrade --cask mildly-interesting-notch</pre></div>
+        </div>
+        <div class="install">
+          <h3>Download the zip</h3>
+          <ol class="steps">
+            <li>Get <code>MildlyInterestingNotch-x.y.z.zip</code> from the <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/releases/latest">latest release</a>.</li>
+            <li>Unzip it and drag the app into <strong>Applications</strong>.</li>
+            <li>Clear the first-launch warning (below), then open it.</li>
+          </ol>
+          <div class="code"><button class="copy" data-copy="xattr -dr com.apple.quarantine &quot;/Applications/Mildly Interesting Notch.app&quot;" aria-label="Copy the command">Copy</button><pre>xattr -dr com.apple.quarantine "/Applications/Mildly Interesting Notch.app"</pre></div>
+        </div>
+      </div>
+      <p class="note"><strong>Why the warning?</strong> The app is signed with a free developer certificate and is not notarized by Apple, so macOS shows a warning the first time. That is expected. You can also open System Settings → Privacy &amp; Security and press <strong>Open Anyway</strong>. You only do it once.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub"><span class="tag">Fully offline.</span> The app has no network permission, no accounts and no analytics. Your clipboard, notes and screenshots stay on your Mac. It asks for Accessibility, Screen Recording and microphone access only when you use a feature that needs one. The source is public, so you can check all of this.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is it finished?</summary><p>No, it is early. I use it every day, but some parts are tested more than others. Multi-monitor window snapping is the main one I have not been able to test. Bug reports are welcome.</p></details>
+      <details><summary>Does it work on a Mac without a notch?</summary><p>It is built around the notch, but Boring Notch (which this is based on) also draws a notch-shaped panel at the top of other Macs. I have only tested on a notched MacBook.</p></details>
+      <details><summary>Why does macOS ask for so many permissions?</summary><p>Each one belongs to a feature: Accessibility for window snapping and auto-paste, Screen Recording for screenshots and recordings, Microphone for the recording mic, and audio capture for the volume mixer. Features you don't switch on never ask.</p></details>
+      <details><summary>How do I hear about new versions?</summary><p>The app never checks for updates, because it stays offline. On the GitHub page choose Watch → Custom → Releases, or run <code>brew outdated --cask</code>.</p></details>
+      <details><summary>Where is my data?</summary><p>Notes, clipboard history and settings are in the app's folder under <code>~/Library/Containers/mildlyinteresting.notch</code>. Screenshots go to <code>Pictures/Mildly Interesting Notch</code> and recordings to <code>Movies/Mildly Interesting Notch</code> unless you pick another folder.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <strong style="color:var(--text)">Mildly Interesting Notch</strong><br>
+        Open source under GPL-3.0. Based on <a href="https://github.com/TheBoredTeam/boring.notch">Boring Notch</a> by TheBoredTeam, via <a href="https://github.com/Pratyush038/boring-notch-but-better">Pratyush038's version</a>.
+      </div>
+      <div>
+        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch">Source code</a> ·
+        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/releases">Releases</a> ·
+        <a href="https://github.com/Anshrk/Mildly-Interesting-Notch/issues">Report a bug</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var text = button.getAttribute('data-copy');
+      var done = function () {
+        var old = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    });
+  });
+</script>
+</body>
+</html>
