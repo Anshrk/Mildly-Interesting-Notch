@@ -117,6 +117,10 @@ class QuickShareService: ObservableObject {
         // Start security-scoped access for all file URLs
         sharingAccessingURLs = fileURLs.filter { $0.startAccessingSecurityScopedResource() }
 
+        // The share sheet (AirDrop in particular) has nothing to appear on while another app is in
+        // front, so bring this app forward first, as the notes and screenshot AirDrop do.
+        NSApp.activate(ignoringOtherApps: true)
+
         // Setup lifecycle delegate to keep notch open during picker/service
         let delegate = SharingStateManager.shared.makeDelegate { [weak self] in
             self?.lifecycleDelegate = nil
