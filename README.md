@@ -5,6 +5,8 @@
 **Screen recording, per-app volume, window snapping, screenshots and notes, all inside the MacBook notch.**
 Free, open source (GPL-3.0), fully offline.
 
+**Website and demo clips: https://anshrk.github.io/Mildly-Interesting-Notch/**
+
 ![Per-app volume mixer in the notch](docs/images/mixer-demo.gif)
 
 | Screenshot actions | Notes |
