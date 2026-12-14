@@ -189,7 +189,7 @@ An "app" is its main process plus helper processes that macOS says are working f
 
 ## Clipboard history
 
-**Inherited, basic.** `managers/ClipboardManager.swift` polls the pasteboard's change count every 0.5 s, keeps the last **10** text or image items (a limit in the code, `maxItems`) in `Clipboard/history.json`, ignores items marked concealed or transient (password managers), and pastes by putting the item on the pasteboard and asking the **helper** to press ⌘V (`postPasteKeystroke`). `components/Clipboard/ClipboardView.swift` is the tab. The shortcut ⌃⌘V opens the notch on it.
+**Inherited, basic.** `managers/ClipboardManager.swift` polls the pasteboard's change count every 0.5 s, keeps the last **10** text, image or file items (a limit in the code, `maxItems`; copied files are stored as their locations and pasted back as real files, not just their names) in `Clipboard/history.json`, ignores items marked concealed or transient (password managers), and pastes by putting the item on the pasteboard and asking the **helper** to press ⌘V (`postPasteKeystroke`). `components/Clipboard/ClipboardView.swift` is the tab. The shortcut ⌃⌘V opens the notch on it.
 
 The README lists the planned upgrade (more items, search, pinning, a standalone panel, SQLite). None of it is built.
 

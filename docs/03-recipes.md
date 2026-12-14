@@ -172,3 +172,15 @@ Log what you will need *when it fails*. The recording engine prints a heartbeat 
 ## Change what the app is called
 
 The visible name is `PRODUCT_NAME` and `INFOPLIST_KEY_CFBundleName` / `CFBundleDisplayName` in the project's build settings for the `boringNotch` target. The bundle id is `PRODUCT_BUNDLE_IDENTIFIER` (`mildlyinteresting.notch`, and `…notch.BoringNotchXPCHelper` for the helper). The helper's service name is also written in code (`XPCHelperClient.swift` and the protocol file's comment); keep it equal to the helper's bundle id. **Changing the bundle id resets every permission**, and changing the data folder name loses user data.
+
+## Run the tests
+
+There is a unit-test target, `boringNotchTests`, in `boringNotchTests/`. It covers the logic that needs no windows, permissions or helper: window snapping geometry (`WindowActionTests`), the live Markdown styler and code highlighter (`MarkdownStylerTests`, `SyntaxHighlighterTests`), the note model's titles and counts (`FloatingNoteTests`), clipboard history saving (`ClipboardItemTests`), the default save folders (`StoreLocationTests`) the settings defaults that were chosen on purpose (`SettingsDefaultsTests`), the recording engine's audio rules using synthetic buffers (`RecordingAudioTests`) and the screenshot area conversion, PNG encoding, colour text and OCR (`ScreenshotTests`).
+
+```bash
+xcodebuild test -scheme boringNotchTests -destination 'platform=macOS'
+```
+
+Or in Xcode, pick the `boringNotchTests` scheme and press ⌘U. The tests run inside the app (it launches briefly), so they do not need any special permission.
+
+Not covered, because they need real hardware or macOS permissions: recording, screenshots, the volume mixer, camera and the XPC helper. Check those by hand and tick them off in the README. To add a test file, put it in `boringNotchTests/` and register it in the Xcode project (see the note on new files above), then use `@testable import Mildly_Interesting_Notch`.

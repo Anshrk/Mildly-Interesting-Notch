@@ -80,6 +80,7 @@ If a feature does nothing, check **System Settings → Privacy & Security** for 
 ### Notch (inherited from Boring Notch)
 - [x] Now Playing live activity: album art, visualizer, playback controls (Apple Music, Spotify, anything that reports Now Playing)
 - [x] Clipboard tab with the 10 most recent copies, click to paste
+- [ ] Copied files (for example from Finder) are kept and pasted back as files, not just their names (built)
 - [x] Shelf: drag files onto the notch, AirDrop
 - [x] Camera mirror tab
 - [x] Calendar and reminders view
