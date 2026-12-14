@@ -6,6 +6,8 @@
 #
 # Options
 #   --sheet           only write a contact sheet PNG (one frame every 2 s), to pick start and duration
+#   --cut S:D         keep D seconds starting at S; repeat it to join several pieces into one clip
+#                     (this replaces --start and --duration)
 #   --start S         seconds to skip at the start (default 0)
 #   --duration D      seconds to keep (default 10)
 #   --crop WHAT       notch (default: the open notch, centered at the top), none, or W:H:X:Y in pixels
@@ -21,10 +23,11 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg is needed: brew install ffmpeg" >
 [ $# -ge 1 ] || { sed -n '2,16p' "$0"; exit 1; }
 
 input="$1"; shift
-start=0; duration=10; crop=notch; width=800; fps=12; out=""; sheet=0; speed=1; blurs=()
+start=0; duration=10; crop=notch; width=800; fps=12; out=""; sheet=0; speed=1; blurs=(); cuts=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --sheet) sheet=1 ;;
+    --cut) cuts+=("$2"); shift ;;
     --start) start="$2"; shift ;;
     --duration) duration="$2"; shift ;;
     --crop) crop="$2"; shift ;;
@@ -42,6 +45,24 @@ done
 name="$(basename "${input%.*}" | tr ' ' '-' | tr -cd 'A-Za-z0-9._-')"
 [ -n "$out" ] || out="$(cd "$(dirname "$0")/.." && pwd)/site/images/$name.gif"
 mkdir -p "$(dirname "$out")"
+
+workdir="$(mktemp -d)"
+cleanup() { rm -rf "$workdir"; [ -z "${pal:-}" ] || rm -f "$pal"; }
+trap cleanup EXIT
+
+# Join several pieces of the recording into one temporary video, then treat that as the input.
+if [ ${#cuts[@]} -gt 0 ]; then
+  : > "$workdir/list.txt"; i=0; total=0
+  for piece in "${cuts[@]}"; do
+    IFS=: read -r cs cd <<<"$piece"
+    ffmpeg -v error -y -ss "$cs" -t "$cd" -i "$input" -an -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p -r 60 "$workdir/part$i.mp4"
+    echo "file '$workdir/part$i.mp4'" >> "$workdir/list.txt"
+    total=$(awk -v a="$total" -v b="$cd" 'BEGIN{print a+b}')
+    i=$((i + 1))
+  done
+  ffmpeg -v error -y -f concat -safe 0 -i "$workdir/list.txt" -c copy "$workdir/joined.mp4"
+  input="$workdir/joined.mp4"; start=0; duration="$total"
+fi
 
 vw=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$input" | head -1)
 vh=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$input" | head -1)
@@ -77,7 +98,6 @@ for region in "${blurs[@]+"${blurs[@]}"}"; do
 done
 graph="${graph},${cropfilter}fps=${fps},scale=${width}:-1:flags=lanczos"
 pal="$(mktemp -t gifpal).png"
-trap 'rm -f "$pal"' EXIT
 ffmpeg -v error -y -ss "$start" -t "$duration" -i "$input" -filter_complex "${graph},palettegen=max_colors=96" "$pal"
 ffmpeg -v error -y -ss "$start" -t "$duration" -i "$input" -i "$pal" \
   -filter_complex "${graph}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" "$out"
