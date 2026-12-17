@@ -21,7 +21,7 @@ Free, open source (GPL-3.0), fully offline.
 - **Screenshots**: area, window, full screen, OCR and color picker; choose copy, save, pin or AirDrop afterwards.
 - **Floating Markdown notes** on a hotkey.
 
-It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
+It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch), through [Pratyush](https://github.com/Pratyush038)'s fork of it, and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
 
 ## Install
 
@@ -255,4 +255,4 @@ Rules for adding a feature, so the project stays maintainable:
 
 ## Credits and license
 
-Started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by TheBoredTeam, and uses [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter), with ideas from [NotchDrop](https://github.com/Lakr233/NotchDrop). Licensed under GPL-3.0, the same as upstream. See [LICENSE](LICENSE) and [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
+Started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by TheBoredTeam, by way of [Pratyush](https://github.com/Pratyush038)'s fork, which this project was forked from. Thank you to both for the foundation. It also uses [MediaRemoteAdapter](https://github.com/ungive/mediaremote-adapter), with ideas from [NotchDrop](https://github.com/Lakr233/NotchDrop). Licensed under GPL-3.0, the same as upstream. See [LICENSE](LICENSE) and [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
