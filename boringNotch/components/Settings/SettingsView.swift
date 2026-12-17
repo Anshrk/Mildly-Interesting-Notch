@@ -60,6 +60,9 @@ struct SettingsView: View {
                 NavigationLink(value: "Volume") {
                     Label("Volume", systemImage: "speaker.wave.2")
                 }
+                NavigationLink(value: "Plugins") {
+                    Label("Plugins", systemImage: "puzzlepiece.extension")
+                }
                 NavigationLink(value: "Windows") {
                     Label("Windows", systemImage: "rectangle.split.2x2")
                 }
@@ -106,6 +109,8 @@ struct SettingsView: View {
                     ScreenshotSettings()
                 case "Volume":
                     MixerSettings()
+                case "Plugins":
+                    PluginSettings()
                 case "Windows":
                     WindowSettings()
                 case "Notes":

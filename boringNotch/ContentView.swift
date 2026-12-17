@@ -369,6 +369,9 @@ struct ContentView: View {
                     case .recording:
                         RecordingTabView()
                             .transition(tabSlide)
+                    case .plugins:
+                        PluginsView()
+                            .transition(tabSlide)
                     }
                 }
                 .background(TabSwipeMonitor())

@@ -33,6 +33,7 @@ public enum NotchViews {
     case mixer
     case screenshot
     case recording
+    case plugins
 }
 
 enum SettingsEnum {

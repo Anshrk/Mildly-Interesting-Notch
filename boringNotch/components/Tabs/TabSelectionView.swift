@@ -29,6 +29,9 @@ struct TabModel: Identifiable {
     if Defaults[.mixerEnabled] {
         result.append(TabModel(label: "Volume", icon: "speaker.wave.2.fill", view: .mixer))
     }
+    if Defaults[.pluginsEnabled] && PluginManager.shared.hasEnabledPlugins {
+        result.append(TabModel(label: "Plugins", icon: "puzzlepiece.extension.fill", view: .plugins))
+    }
     if ScreenRecordingManager.shared.isActive {
         result.insert(TabModel(label: "Recording", icon: "record.circle", view: .recording), at: 0)
     }
@@ -44,11 +47,13 @@ struct TabSelectionView: View {
     @Default(.floatingNotesEnabled) private var notesEnabled
     @Default(.floatingNotesShowTab) private var notesTab
     @Default(.mixerEnabled) private var mixerTab
+    @Default(.pluginsEnabled) private var pluginsTab
+    @ObservedObject private var pluginManager = PluginManager.shared
     @ObservedObject private var screenshotSession = ScreenshotSession.shared
     @ObservedObject private var recorder = ScreenRecordingManager.shared
     @Namespace var animation
     /// Reads the tab list in `body` so toggling the setting re-renders the row.
-    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; _ = mixerTab; _ = screenshotSession.pending; _ = recorder.state; return tabs }
+    private var currentTabs: [TabModel] { _ = notesEnabled; _ = notesTab; _ = mixerTab; _ = pluginsTab; _ = pluginManager.plugins; _ = screenshotSession.pending; _ = recorder.state; return tabs }
     var body: some View {
         HStack(spacing: 0) {
             ForEach(currentTabs) { tab in
