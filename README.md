@@ -20,7 +20,6 @@ Free, open source (GPL-3.0), fully offline.
 - **Window snapping**: halves, quarters, thirds, move between displays.
 - **Screenshots**: area, window, full screen, OCR and color picker; choose copy, save, pin or AirDrop afterwards.
 - **Floating Markdown notes** on a hotkey.
-- **Plugins**: small JavaScript tools in their own notch tab, with permissions you approve. [Build one in 10 minutes](docs/plugins/01-quickstart.md).
 
 It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch), through [Pratyush](https://github.com/Pratyush038)'s fork of it, and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
 
@@ -204,19 +203,7 @@ Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
 - [x] Safari and other WebKit apps: their shared WebKit audio process is attributed to the right app with macOS's "responsible process" lookup, a private function found by name at runtime (falls back to matching by bundle id if it ever disappears)
 - Known limits: copy-protected audio may not be tapped; a little added latency
 
-### 7. Plugins
-A Plugins tab for small tools written in JavaScript. Docs in [`docs/plugins/`](docs/plugins/README.md), plugins in [`plugins/`](plugins/README.md). All offline: a plugin is installed by choosing its folder.
-- [x] Plugin runtime: each plugin runs in its own JavaScriptCore engine with no network, files, shell or timers (built)
-- [x] Declared permissions (clipboard, URLs, Shortcuts) that the user approves, and are enforced at runtime; an update that asks for more must be approved again (built)
-- [x] Native UI from a description (rows, columns, grids, text, icons, buttons, checkboxes, progress), so plugins look like the app (built)
-- [x] Private storage per plugin, settings fields (text, toggle, number) in Settings > Plugins, a "not responding" guard (built)
-- [x] Example plugin (`habit-tracker`), plugin template, `scripts/notch-plugin.py` (new, validate, install) and CI that validates plugins (built)
-- [x] Documentation: quickstart, manifest, API reference, cookbook, security, publishing, troubleshooting, and an AI-ready `llms.txt`
-- [ ] Plugin access to the app's own tools (window snapping, screenshots, recording, mixer, notes) as new permissions
-- [ ] Background ticks for timers and live widgets
-- [ ] Browsable store page on the website, generated from `plugins/`
-
-### 8. Stretch
+### 7. Stretch
 - [ ] Idea, undecided: rework notes as a SideNotes-style panel docked to a screen edge (open by hotkey or edge, optional folders, colors and quick capture). Not started; open questions are whether it replaces the floating window, which edge, and how it opens
 - [ ] Opt-in auto-tiling (master and stack per display, `AXObserver`, clear off switch)
 
@@ -237,7 +224,7 @@ A Plugins tab for small tools written in JavaScript. Docs in [`docs/plugins/`](d
 
 ## Documentation
 
-Full documentation for working on the project yourself is in [`docs/`](docs/README.md): [getting started](docs/01-getting-started.md), [architecture](docs/02-architecture.md), [how to add things](docs/03-recipes.md), [how each feature works](docs/04-features.md), [permissions and signing](docs/05-permissions-and-signing.md), [releasing](docs/06-releasing.md), [troubleshooting](docs/07-troubleshooting.md), [design decisions](docs/08-decisions.md) and [learning resources](docs/09-learning.md). Writing plugins: [docs/plugins](docs/plugins/README.md).
+Full documentation for working on the project yourself is in [`docs/`](docs/README.md): [getting started](docs/01-getting-started.md), [architecture](docs/02-architecture.md), [how to add things](docs/03-recipes.md), [how each feature works](docs/04-features.md), [permissions and signing](docs/05-permissions-and-signing.md), [releasing](docs/06-releasing.md), [troubleshooting](docs/07-troubleshooting.md), [design decisions](docs/08-decisions.md) and [learning resources](docs/09-learning.md).
 
 ## Build from source
 

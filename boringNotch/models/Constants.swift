@@ -110,13 +110,6 @@ extension Defaults.Keys {
     static let floatingNotesEnabled = Key<Bool>("floatingNotesEnabled", default: true)
     static let floatingNotesAutoSize = Key<Bool>("floatingNotesAutoSize", default: false)
     static let floatingNotesShowTab = Key<Bool>("floatingNotesShowTab", default: true)
-
-    // MARK: Plugins
-    static let pluginsEnabled = Key<Bool>("pluginsEnabled", default: false)
-    static let enabledPlugins = Key<[String]>("enabledPlugins", default: [])
-    /// Permissions the user approved, per plugin id.
-    static let pluginGrants = Key<[String: [String]]>("pluginGrants", default: [:])
-    static let pluginPreferences = Key<[String: [String: String]]>("pluginPreferences", default: [:])
     static let floatingNotesDefaultExtension = Key<String>("floatingNotesDefaultExtension", default: "md")
     static let floatingNotesSidebarVisible = Key<Bool>("floatingNotesSidebarVisible", default: true)
     /// false: solid black like the notch. true: frosted, see-through background.
