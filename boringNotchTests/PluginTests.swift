@@ -230,4 +230,43 @@ final class PluginTests: XCTestCase {
         XCTAssertThrowsError(try manager.install(from: broken)) // no index.js
         XCTAssertTrue(manager.plugins.isEmpty)
     }
+
+    // MARK: review fixes
+
+    func testNumbersAndBooleansAsArgAreTurnedIntoText() throws {
+        let plugin = try makePlugin(js: "notch.plugin({ render: function () { return ui.column([ui.button('x','a',{arg: 3}), ui.checkbox('y', true, 'a', {arg: false})]); } });")
+        let node = try plugin.render()
+        XCTAssertEqual(node.children?[0].arg, "3")
+        XCTAssertEqual(node.children?[1].arg, "false")
+        // A hand-written node with numbers still decodes.
+        let raw = try PluginNode.parse(#"{"type":"grid","columns":3.0,"children":[{"type":"button","action":"a","arg":7}]}"#)
+        XCTAssertEqual(raw.columns, 3)
+        XCTAssertEqual(raw.children?.first?.arg, "7")
+    }
+
+    func testLoadingTwiceIsHarmless() throws {
+        let plugin = try makePlugin(js: "var runs = (typeof runs === 'undefined' ? 0 : runs) + 1; notch.plugin({ render: function () { return ui.text(String(runs)); } });")
+        try plugin.load()
+        XCTAssertEqual(try plugin.render().text, "1")
+    }
+
+    func testToastAndRefreshAfterTheRuntimeIsGoneDoNotCrash() throws {
+        let expectation = expectation(description: "toast delivered")
+        var services = PluginServices()
+        services.toast = { _ in expectation.fulfill() }
+        var plugin: PluginRuntime? = try makePlugin(js: "notch.plugin({ render: function () { return ui.text('x'); }, actions: { go: function () { notch.toast('hi'); notch.refresh(); } } });", services: services)
+        try plugin?.invoke(action: "go", arg: nil)
+        plugin = nil // freed before the main-queue hop runs
+        wait(for: [expectation], timeout: 2)
+    }
+
+    @MainActor
+    func testPluginsAreKnownRightAfterLaunch() throws {
+        let dir = root.appendingPathComponent("Plugins")
+        let first = PluginManager(directory: dir, dataDirectory: root.appendingPathComponent("PluginData"))
+        try first.install(from: exampleFolder)
+        // A new manager, like a relaunch, finds it without Settings being opened.
+        let relaunched = PluginManager(directory: dir, dataDirectory: root.appendingPathComponent("PluginData"))
+        XCTAssertEqual(relaunched.plugins.map(\.id), ["habit-tracker"])
+    }
 }

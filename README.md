@@ -20,7 +20,7 @@ Free, open source (GPL-3.0), fully offline.
 - **Window snapping**: halves, quarters, thirds, move between displays.
 - **Screenshots**: area, window, full screen, OCR and color picker; choose copy, save, pin or AirDrop afterwards.
 - **Floating Markdown notes** on a hotkey.
-- **Plugins**: small JavaScript tools in their own notch tab, with permissions you approve. [Build one in 10 minutes](docs/plugins/01-quickstart.md).
+- **Plugins (beta, off by default)**: small JavaScript tools in their own notch tab, with permissions you approve. [Build one in 10 minutes](docs/plugins/01-quickstart.md).
 
 It started from [Boring Notch](https://github.com/TheBoredTeam/boring.notch), through [Pratyush](https://github.com/Pratyush038)'s fork of it, and is now its own project: a notch control center plus small, local versions of the utilities I'd otherwise run separately (Raycast Notes, Maccy, Rectangle, Shottr, SoundSource). No network entitlement, no accounts, no analytics, no update checks. macOS 14 Sonoma or later.
 
@@ -204,8 +204,8 @@ Volume tab in the notch. Per-app volume needs macOS 14.2 or later.
 - [x] Safari and other WebKit apps: their shared WebKit audio process is attributed to the right app with macOS's "responsible process" lookup, a private function found by name at runtime (falls back to matching by bundle id if it ever disappears)
 - Known limits: copy-protected audio may not be tapped; a little added latency
 
-### 7. Plugins
-A Plugins tab for small tools written in JavaScript. Docs in [`docs/plugins/`](docs/plugins/README.md), plugins in [`plugins/`](plugins/README.md). All offline: a plugin is installed by choosing its folder.
+### 7. Plugins (beta)
+Off by default while it settles. A Plugins tab for small tools written in JavaScript. Docs in [`docs/plugins/`](docs/plugins/README.md), plugins in [`plugins/`](plugins/README.md). All offline: a plugin is installed by choosing its folder.
 - [x] Plugin runtime: each plugin runs in its own JavaScriptCore engine with no network, files, shell or timers (built)
 - [x] Declared permissions (clipboard, URLs, Shortcuts) that the user approves, and are enforced at runtime; an update that asks for more must be approved again (built)
 - [x] Native UI from a description (rows, columns, grids, text, icons, buttons, checkboxes, progress), so plugins look like the app (built)

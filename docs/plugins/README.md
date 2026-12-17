@@ -1,4 +1,6 @@
-# Plugins
+# Plugins (beta)
+
+> **Beta.** The plugin system is new. The API may change before 1.0, and plugins are off by default (Settings > Plugins > Enable plugins).
 
 Plugins add small tools to a **Plugins** tab in the notch: a habit tracker, a snippet board, a Shortcuts launcher, a pomodoro counter. A plugin is a folder with a `manifest.json` and one JavaScript file. No build step, no packages.
 

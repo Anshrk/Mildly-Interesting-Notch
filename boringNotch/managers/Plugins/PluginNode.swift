@@ -9,6 +9,10 @@
 import Foundation
 
 struct PluginNode: Decodable, Equatable {
+    private enum Keys: String, CodingKey {
+        case type, text, icon, action, arg, value, color, style, spacing, columns, size, children
+    }
+
     static let maxNodes = 400
     static let maxDepth = 10
     static let types: Set<String> = [
@@ -27,6 +31,26 @@ struct PluginNode: Decodable, Equatable {
     var columns: Int?
     var size: Double?
     var children: [PluginNode]?
+
+    /// Lenient about numbers: `arg` may be a number or boolean (turned into text) and `columns` may be a decimal.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Keys.self)
+        type = try c.decode(String.self, forKey: .type)
+        text = try? c.decodeIfPresent(String.self, forKey: .text)
+        icon = try? c.decodeIfPresent(String.self, forKey: .icon)
+        action = try? c.decodeIfPresent(String.self, forKey: .action)
+        if let string = try? c.decodeIfPresent(String.self, forKey: .arg) { arg = string }
+        else if let number = try? c.decodeIfPresent(Double.self, forKey: .arg) {
+            arg = number == number.rounded() ? String(Int(number)) : String(number)
+        } else if let flag = try? c.decodeIfPresent(Bool.self, forKey: .arg) { arg = String(flag) }
+        value = try? c.decodeIfPresent(Double.self, forKey: .value)
+        color = try? c.decodeIfPresent(String.self, forKey: .color)
+        style = try? c.decodeIfPresent(String.self, forKey: .style)
+        spacing = try? c.decodeIfPresent(Double.self, forKey: .spacing)
+        columns = (try? c.decodeIfPresent(Double.self, forKey: .columns)).map { Int($0) }
+        size = try? c.decodeIfPresent(Double.self, forKey: .size)
+        children = try c.decodeIfPresent([PluginNode].self, forKey: .children)
+    }
 
     static func parse(_ json: String) throws -> PluginNode {
         guard let data = json.data(using: .utf8) else { throw PluginError.script("render() returned unreadable text") }

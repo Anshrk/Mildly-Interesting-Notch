@@ -4,7 +4,7 @@ The store is the [`plugins/`](../../plugins) folder of this repository plus a li
 
 ## Before you submit
 
-1. `python3 scripts/notch-plugin.py validate plugins/<id>` passes.
+1. `python3 scripts/notch-plugin.py validate plugins/<id> --strict` passes. Plain `validate` only fails on rules the app enforces; `--strict` also fails on warnings (unused permissions, `fetch`/timers in code), which is what CI and reviewers apply.
 2. The plugin has these files:
    - `manifest.json` and `index.js`
    - `README.md`: what it does, what each permission is for, and a screenshot or GIF (see [`scripts/make-gif.sh`](../03-recipes.md))
