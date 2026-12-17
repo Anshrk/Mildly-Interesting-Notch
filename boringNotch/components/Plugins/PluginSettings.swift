@@ -17,9 +17,9 @@ struct PluginSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Enable plugins (beta)", isOn: $enabled)
+                Toggle("Enable plugins", isOn: $enabled)
             } footer: {
-                Text("Beta: the plugin system is new and may change between versions. Plugins add small tools to a Plugins tab. They are JavaScript with no network or file access. They can only do what you approve here. Nothing is downloaded by the app: you install a plugin by choosing its folder.")
+                Text("Plugins add small tools to a Plugins tab. They are JavaScript with no network or file access. They can only do what you approve here. Nothing is downloaded by the app: you install a plugin by choosing its folder.")
                     .foregroundStyle(.secondary).font(.caption)
             }
 
@@ -43,7 +43,7 @@ struct PluginSettings: View {
             .disabled(!enabled)
         }
         .accentColor(.effectiveAccent)
-        .navigationTitle("Plugins (beta)")
+        .navigationTitle("Plugins")
         .onAppear { manager.reload() }
     }
 
@@ -96,7 +96,7 @@ private struct PluginRow: View {
             + "\n\nOnly turn this on if you trust the author, \(plugin.manifest.author)."
         alert.addButton(withTitle: "Allow")
         alert.addButton(withTitle: "Cancel")
-        if alert.runModal() == .alertFirstButtonReturn { manager.enable(plugin) } else { manager.objectWillChange.send() }
+        if alert.runModal() == .alertFirstButtonReturn { manager.enable(plugin) }
     }
 }
 

@@ -33,7 +33,6 @@ final class PluginRuntime: @unchecked Sendable {
     private let queue: DispatchQueue
     private let context: JSContext
     private var storage: [String: String] = [:]
-    private var loaded = false
 
     private let lock = NSLock()
     private var _busySince: Date?
@@ -55,9 +54,6 @@ final class PluginRuntime: @unchecked Sendable {
     /// Loads the entry file. Call once, before render or invoke.
     func load() throws {
         try queue.sync {
-            guard !loaded else { return }
-            lock.lock(); _busySince = Date(); lock.unlock()
-            defer { lock.lock(); _busySince = nil; lock.unlock() }
             let file = directory.appendingPathComponent(manifest.entryFile).standardizedFileURL.resolvingSymlinksInPath()
             guard file.path.hasPrefix(directory.standardizedFileURL.resolvingSymlinksInPath().path + "/"),
                   let data = try? Data(contentsOf: file)
@@ -73,7 +69,6 @@ final class PluginRuntime: @unchecked Sendable {
             try throwIfException()
             let defined = context.evaluateScript("__plugin !== null && typeof __plugin === 'object'")?.toBool() ?? false
             guard defined else { throw PluginError.script("The plugin did not call notch.plugin({ render() { ... } })") }
-            loaded = true
         }
     }
 
@@ -199,14 +194,12 @@ final class PluginRuntime: @unchecked Sendable {
             if let url = parts.url { services.openURL(url) }
         } as @convention(block) (String) -> Void)
 
-        // These hop to the main queue after the call returns, so they must not hold the runtime.
-        let toast = services.toast, refresh = services.refresh
-        add("toast", { (text: String) in
+        add("toast", { [unowned self] (text: String) in
             let message = String(text.prefix(200))
-            DispatchQueue.main.async { toast(message) }
+            DispatchQueue.main.async { self.services.toast(message) }
         } as @convention(block) (String) -> Void)
-        add("refresh", { () in
-            DispatchQueue.main.async { refresh() }
+        add("refresh", { [unowned self] () in
+            DispatchQueue.main.async { self.services.refresh() }
         } as @convention(block) () -> Void)
         add("log", { [id = manifest.id] (text: String) in
             NSLog("[plugin %@] %@", id, text)
@@ -251,8 +244,8 @@ final class PluginRuntime: @unchecked Sendable {
       scroll: function (children, o) { return __node('scroll', Object.assign({ children: children || [] }, o)); },
       text: function (text, o) { return __node('text', Object.assign({ text: String(text) }, o)); },
       icon: function (name, o) { return __node('icon', Object.assign({ icon: name }, o)); },
-      button: function (text, action, o) { return __node('button', Object.assign({ text: String(text), action: action }, o, (o && o.arg !== undefined) ? { arg: String(o.arg) } : null)); },
-      checkbox: function (text, checked, action, o) { return __node('checkbox', Object.assign({ text: String(text), value: checked ? 1 : 0, action: action }, o, (o && o.arg !== undefined) ? { arg: String(o.arg) } : null)); },
+      button: function (text, action, o) { return __node('button', Object.assign({ text: String(text), action: action }, o)); },
+      checkbox: function (text, checked, action, o) { return __node('checkbox', Object.assign({ text: String(text), value: checked ? 1 : 0, action: action }, o)); },
       progress: function (value, o) { return __node('progress', Object.assign({ value: value }, o)); },
       divider: function () { return __node('divider'); },
       spacer: function () { return __node('spacer'); }

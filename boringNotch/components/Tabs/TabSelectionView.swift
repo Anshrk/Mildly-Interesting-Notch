@@ -77,10 +77,6 @@ struct TabSelectionView: View {
             }
         }
         .clipShape(Capsule())
-        .onChange(of: currentTabs.map(\.view)) { _, views in
-            // The Plugins tab can go away (last plugin off, master switch off) while it is showing.
-            if coordinator.currentView == .plugins && !views.contains(.plugins) { coordinator.currentView = .home }
-        }
     }
 }
 

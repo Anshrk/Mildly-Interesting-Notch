@@ -30,7 +30,7 @@ Script errors include `(line N)` of your `index.js`. Common ones:
 
 ## "not responding"
 
-Your code ran longer than 3 seconds. Look for a `while` loop that never ends or work on a huge list. Turn the plugin off, fix it, and **quit and reopen the app** to free the stuck thread. While a plugin is stuck the app won't send it more clicks, so you can't pile up blocked threads. A plugin that loops forever as soon as it loads (top level of `index.js`) is caught the same way.
+Your code ran longer than 3 seconds. Look for a `while` loop that never ends or work on a huge list. Turn the plugin off, fix it, and **quit and reopen the app** to free the stuck thread.
 
 ## My changes don't show
 
