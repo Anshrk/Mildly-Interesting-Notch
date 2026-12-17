@@ -26,4 +26,11 @@ protocol MediaControllerProtocol: ObservableObject {
     func setVolume(_ level: Double) async
     func isActive() -> Bool
     func updatePlaybackInfo() async
+    /// Stops anything the controller started (such as a helper process). Called before it is dropped,
+    /// because a controller can be kept alive by its own background task and never reach `deinit`.
+    func shutdown()
+}
+
+extension MediaControllerProtocol {
+    func shutdown() {}
 }

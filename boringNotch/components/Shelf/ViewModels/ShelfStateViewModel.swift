@@ -89,25 +89,29 @@ final class ShelfStateViewModel: ObservableObject {
         }
     }
 
+    /// Removes shelf files that no longer exist. It only removes the items it found missing, so anything added
+    /// while it was checking stays, and a file on a drive that is not plugged in is kept for when it returns.
     func cleanupInvalidItems() {
         Task { [weak self] in
             guard let self else { return }
-            var keep: [ShelfItem] = []
+            var missing: Set<ShelfItem.ID> = []
             for item in self.items {
-                switch item.kind {
-                case .file(let data):
-                    let bookmark = Bookmark(data: data)
-                    if await bookmark.validate() {
-                        keep.append(item)
-                    } else {
-                        item.cleanupStoredData()
-                    }
-                default:
-                    keep.append(item)
-                }
+                guard case .file(let data) = item.kind else { continue }
+                if await Bookmark(data: data).validate() { continue }
+                if Self.isOnUnmountedVolume(bookmark: data) { continue }
+                missing.insert(item.id)
             }
-            await MainActor.run { self.items = keep }
+            guard !missing.isEmpty else { return }
+            for item in self.items where missing.contains(item.id) { item.cleanupStoredData() }
+            self.items.removeAll { missing.contains($0.id) }
         }
+    }
+
+    /// True when the bookmarked file lives on a disk that is not connected right now (external drive, network share).
+    nonisolated static func isOnUnmountedVolume(bookmark data: Data) -> Bool {
+        guard let values = try? URL.resourceValues(forKeys: [.volumeURLKey], fromBookmarkData: data),
+              let volume = values.volume else { return false }
+        return !FileManager.default.fileExists(atPath: volume.path)
     }
 
 

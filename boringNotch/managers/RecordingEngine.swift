@@ -275,6 +275,14 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
         if writer.status == .failed { handleWriterFailure(writer) }
     }
 
+    /// Where the file ends: the latest thing written. A static screen sends no new video frames, so the last
+    /// video frame alone would cut off the audio that kept coming after it.
+    static func sessionEnd(start: CMTime, video: CMTime, systemAudio: CMTime, microphone: CMTime) -> CMTime {
+        var end = start
+        for time in [video, systemAudio, microphone] where time.isValid && time > end { end = time }
+        return end
+    }
+
     /// The file writer stopped working. Stop recording now, instead of recording on into a dead file,
     /// and keep what was already written.
     private func handleWriterFailure(_ writer: AVAssetWriter) {
@@ -487,7 +495,8 @@ final class RecordingEngine: NSObject, SCStreamOutput, SCStreamDelegate, @unchec
                 videoInput?.markAsFinished()
                 systemAudioInput?.markAsFinished()
                 microphoneInput?.markAsFinished()
-                writer.endSession(atSourceTime: lastVideoTime.isValid ? lastVideoTime : startTime)
+                writer.endSession(atSourceTime: Self.sessionEnd(
+                    start: startTime, video: lastVideoTime, systemAudio: lastSystemAudioTime, microphone: lastMicrophoneTime))
                 writer.finishWriting {
                     let ok = writer.status == .completed
                     var kept = ok

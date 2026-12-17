@@ -290,7 +290,17 @@ class WebcamManager: NSObject, ObservableObject {
         }
     }
     
+    /// Whether the camera should be on right now. Set the moment start or stop is called, not when the queued work
+    /// runs, so a stop that arrives while setup is still in progress is not undone by the setup finishing.
+    private let wantLock = NSLock()
+    private var _wantsRunning = false
+    private var wantsRunning: Bool {
+        get { wantLock.lock(); defer { wantLock.unlock() }; return _wantsRunning }
+        set { wantLock.lock(); _wantsRunning = newValue; wantLock.unlock() }
+    }
+
     func startSession() {
+        wantsRunning = true
         sessionQueue.async { [weak self] in
             guard let self = self else { return }
             
@@ -311,7 +321,7 @@ class WebcamManager: NSObject, ObservableObject {
     
     private func startRunningCaptureSession() {
         sessionQueue.async { [weak self] in
-            guard let self = self, let session = self.captureSession, !session.isRunning else {
+            guard let self = self, self.wantsRunning, let session = self.captureSession, !session.isRunning else {
                 return
             }
             
@@ -325,6 +335,7 @@ class WebcamManager: NSObject, ObservableObject {
     }
     
     func stopSession() {
+        wantsRunning = false
         sessionQueue.async { [weak self] in
             guard let self = self else { return }
             

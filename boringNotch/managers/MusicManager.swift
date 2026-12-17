@@ -104,6 +104,7 @@ class MusicManager: ObservableObject {
         transitionWorkItem?.cancel()
 
         // Release active controller
+        activeController?.shutdown()
         activeController = nil
     }
 
@@ -112,6 +113,7 @@ class MusicManager: ObservableObject {
         // Cleanup previous controller
         if activeController != nil {
             controllerCancellables.removeAll()
+            activeController?.shutdown()
             activeController = nil
         }
 

@@ -176,7 +176,11 @@ private class SharingServiceDelegate: NSObject {}
             } else {
                 if let tempTextURL = await TemporaryFileStorageService.shared.createTempFile(for: .text(text)) {
                     await shareFilesOrText([tempTextURL], using: shareProvider, from: view)
-                    TemporaryFileStorageService.shared.removeTemporaryFileIfNeeded(at: tempTextURL)
+                    // The share runs after the call returns, so the file must outlive it. Remove it later.
+                    Task.detached {
+                        try? await Task.sleep(for: .seconds(600))
+                        TemporaryFileStorageService.shared.removeTemporaryFileIfNeeded(at: tempTextURL)
+                    }
                 } else {
                     await shareFilesOrText([text], using: shareProvider, from: view)
                 }

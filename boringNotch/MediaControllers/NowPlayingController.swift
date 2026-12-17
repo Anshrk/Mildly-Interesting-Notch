@@ -99,6 +99,19 @@ final class NowPlayingController: ObservableObject, MediaControllerProtocol {
         Task { await setupNowPlayingObserver() }
     }
 
+    /// Ends the adapter process now. `deinit` alone is not enough: the stream task holds the controller
+    /// while it reads, so the controller is never released and the perl process would outlive the app.
+    func shutdown() {
+        streamTask?.cancel()
+        streamTask = nil
+        if let handler = pipeHandler {
+            Task { await handler.close() }
+        }
+        if let process, process.isRunning { process.terminate() }
+        process = nil
+        pipeHandler = nil
+    }
+
     deinit {
         streamTask?.cancel()
         

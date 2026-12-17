@@ -214,6 +214,9 @@ final class AppVolumeMixer {
     private let queue = DispatchQueue(label: "mixer.registry")
     private var sessions: [String: TapSession] = [:]
     private var failed: Set<String> = []
+    /// Apps we have heard real sound from through a tap. A permission problem is silent from the start, so an app
+    /// that has been heard once is never treated as denied, however quiet it gets later (a pause, a quiet intro).
+    private var heardSound: Set<String> = []
     private var timer: DispatchSourceTimer?
     private var listenerInstalled = false
 
@@ -266,6 +269,7 @@ final class AppVolumeMixer {
             sessions.values.forEach { $0.stop() }
             sessions = [:]
             failed = []
+            heardSound = []
             stopTimerIfIdle()
             return true
         }
@@ -294,7 +298,8 @@ final class AppVolumeMixer {
             let current = processes(forKey: key, mainPID: session.mainPID)
 
             let playing = current.contains { $0.outputting }
-            if playing, session.peak.value == 0, Date().timeIntervalSince(session.created) > 3 {
+            if session.peak.value > 0 { heardSound.insert(key) }
+            if playing, session.peak.value == 0, !heardSound.contains(key), Date().timeIntervalSince(session.created) > 5 {
                 // The app is playing but we hear nothing: most likely no permission. Give its sound back.
                 mixerLog.notice("tap \(key, privacy: .public): heard only silence from a playing app, removing it")
                 session.stop()

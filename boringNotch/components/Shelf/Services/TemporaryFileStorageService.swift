@@ -57,13 +57,27 @@ class TemporaryFileStorageService {
     
     // MARK: - Private Implementation
     
+    /// A name that stays inside its own folder: no directories, no `..`, never empty or hidden.
+    nonisolated static func safeFilename(_ name: String?) -> String {
+        let last = (name ?? "").replacingOccurrences(of: "\\", with: "/").split(separator: "/").last.map(String.init) ?? ""
+        var clean = last.replacingOccurrences(of: ":", with: "-").trimmingCharacters(in: .whitespacesAndNewlines)
+        while clean.hasPrefix(".") { clean.removeFirst() }
+        return clean.isEmpty ? "Dropped File" : String(clean.prefix(120))
+    }
+
+    nonisolated static func xmlEscaped(_ text: String) -> String {
+        text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;")
+            .replacingOccurrences(of: "'", with: "&apos;")
+    }
+
     private func createTempFile(for type: TempFileType) -> URL? {
         let tempDir = URL(fileURLWithPath: NSTemporaryDirectory())
         let uuid = UUID().uuidString
         
         switch type {
         case .data(let data, let suggestedName):
-            let filename = suggestedName ?? ".dat"
+            let filename = Self.safeFilename(suggestedName)
             let dirURL = tempDir.appendingPathComponent(uuid, isDirectory: true)
             let fileURL = dirURL.appendingPathComponent(filename)
             
@@ -236,7 +250,7 @@ class TemporaryFileStorageService {
         <plist version="1.0">
         <dict>
             <key>URL</key>
-            <string>\(url.absoluteString)</string>
+            <string>\(Self.xmlEscaped(url.absoluteString))</string>
         </dict>
         </plist>
         """
